@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Business Suite</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #16181d;
+    --soft: #5c6270;
+    --line: #e3e6ec;
+    --paper: #ffffff;
+    --ground: #f6f7f9;
+    --accent: #1e4fd8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8eaf0;
+      --soft: #9aa1b1;
+      --line: #2a2f3a;
+      --paper: #171a21;
+      --ground: #0f1116;
+      --accent: #7d9bff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 16px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 42rem; margin: 0 auto; padding: 3.5rem 1.25rem 4rem; }
+  h1 { font-size: 1.9rem; margin: 0 0 .3rem; letter-spacing: -.01em; }
+  .updated { color: var(--soft); margin: 0 0 2.5rem; font-size: .95rem; }
+  h2 { font-size: 1.1rem; margin: 2.4rem 0 .6rem; }
+  p { margin: 0 0 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  li { margin-bottom: .45rem; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.2rem 1.4rem;
+    margin: 0 0 1.2rem;
+  }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 1rem; }
+  th, td {
+    text-align: left;
+    padding: .55rem .7rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th { font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; color: var(--soft); }
+  a { color: var(--accent); }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--soft);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy</h1>
+  <p class="updated">Business Suite, made by Aplite. Last updated 30 August 2026.</p>
+
+  <div class="card">
+    <p><strong>Business Suite runs on the shopkeeper's own Windows computer, and
+    the shop's data stays there.</strong> There is no account to create, no
+    server holding the books, and nothing is uploaded unless the shopkeeper
+    switches it on.</p>
+  </div>
+
+  <h2>What the app stores, and where</h2>
+  <p>Sales and purchase bills, customer and supplier details, items, stock and
+  the ledger are held in a single encrypted database file on the computer the
+  app is installed on. The encryption key is held by Windows for that computer,
+  and the shopkeeper may additionally lock it with a passphrase of their own.</p>
+  <p>Aplite has no access to that file and no copy of it.</p>
+
+  <h2>Google Drive</h2>
+  <p>Connecting Google Drive is optional and off until the shopkeeper connects
+  it. It is used for one thing: storing backup files that the app itself
+  creates.</p>
+
+  <table>
+    <tr><th>Permission asked for</th><th>What it allows</th></tr>
+    <tr>
+      <td><code>drive.file</code></td>
+      <td>Seeing and changing <strong>only the files this app created</strong>.
+      The app cannot see, list, read or change anything else in the Google
+      Drive — not documents, not photographs, not files put there by any other
+      application.</td>
+    </tr>
+  </table>
+
+  <p>Backup files are encrypted on the computer, with a passphrase only the
+  shopkeeper knows, <em>before</em> they are uploaded. Google stores the
+  encrypted file. Neither Google nor Aplite can read what is inside it.</p>
+  <p>Aplite does not receive the backup files, their contents, or any list of
+  them. They go from the shopkeeper's computer to the shopkeeper's own Google
+  Drive.</p>
+  <p>Data obtained through Google APIs is used only to provide the backup
+  feature described here. It is never transferred to anyone else, never used
+  for advertising, and never used to train any model. Google's own
+  <a href="https://developers.google.com/terms/api-services-user-data-policy">API
+  Services User Data Policy</a>, including its Limited Use requirements, is
+  followed.</p>
+
+  <h2>Optional stock sharing</h2>
+  <p>A shopkeeper who supplies goods to Aplite may switch on stock sharing. It
+  is off by default. When it is on, the app sends only:</p>
+  <ul>
+    <li>the item code (SKU)</li>
+    <li>the quantity in stock</li>
+    <li>a business identifier and the time of the update</li>
+  </ul>
+  <p>No customer names, no prices, no bills, no ledger and no Google data are
+  sent. This is a separate feature from Google Drive backup and uses none of the
+  same access.</p>
+
+  <h2>The Android app</h2>
+  <p>The companion phone app talks only to the shop's own computer, over the
+  shop's own wifi. It does not send anything to Aplite or to Google. Bills
+  written while the network is down are held on the phone until they reach the
+  computer.</p>
+
+  <h2>What is never done</h2>
+  <ul>
+    <li>No business data is sold, rented or shared with third parties</li>
+    <li>No advertising, and no advertising identifiers</li>
+    <li>No analytics or usage tracking is collected from the app</li>
+    <li>No Google account data is read beyond the app's own backup files</li>
+  </ul>
+
+  <h2>Removing access</h2>
+  <ul>
+    <li>In the app: Settings &rarr; Backup, and disconnect Google Drive. The
+    stored permission is deleted from the computer.</li>
+    <li>At Google: <a href="https://myaccount.google.com/permissions">Third-party
+    apps with account access</a>, where the grant can be removed entirely.</li>
+    <li>Backup files already in the Drive belong to the shopkeeper and can be
+    deleted from Google Drive at any time.</li>
+  </ul>
+  <p>Removing access does not delete anything from the shop's own computer.</p>
+
+  <h2>Children</h2>
+  <p>Business Suite is a tool for running a business and is not directed at
+  children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the date at the top of this page changes with it.</p>
+
+  <footer>
+    <p>Questions about this policy:
+    <a href="mailto:ganeshjalor@gmail.com">ganeshjalor@gmail.com</a><br>
+    <a href="index.html">Back to Business Suite</a></p>
+  </footer>
+</main>
+</body>
+</html>
