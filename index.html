@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Suite</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: #16181d;
+    --soft: #5c6270;
+    --line: #e3e6ec;
+    --paper: #ffffff;
+    --ground: #f6f7f9;
+    --accent: #1e4fd8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink: #e8eaf0;
+      --soft: #9aa1b1;
+      --line: #2a2f3a;
+      --paper: #171a21;
+      --ground: #0f1116;
+      --accent: #7d9bff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 42rem;
+    margin: 0 auto;
+    padding: 3.5rem 1.25rem 4rem;
+  }
+  h1 { font-size: 2rem; margin: 0 0 .3rem; letter-spacing: -.01em; }
+  .tag { color: var(--soft); margin: 0 0 2.5rem; font-size: 1.05rem; }
+  h2 { font-size: 1.1rem; margin: 2.5rem 0 .6rem; }
+  p { margin: 0 0 1rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.2rem; }
+  li { margin-bottom: .4rem; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.25rem 1.4rem;
+    margin: 0 0 1rem;
+  }
+  a { color: var(--accent); }
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--soft);
+    font-size: .9rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Business Suite</h1>
+  <p class="tag">Billing and accounts for a shop, running on the shop's own computer.</p>
+
+  <div class="card">
+    <p><strong>Business Suite is a Windows desktop application.</strong> It handles
+    sales and purchase bills, customer and supplier accounts, stock, and the day
+    book for a single shop.</p>
+    <p>The shop's data lives in an encrypted database file on the shopkeeper's own
+    computer. It is not hosted, and there is no account to sign up for.</p>
+  </div>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Sales invoices, credit notes, purchases and debit notes, printed on A4 or A5</li>
+    <li>Customer and supplier ledgers, outstanding balances, party statements</li>
+    <li>Stock by item and godown, with FIFO costing</li>
+    <li>Day book, balance sheet and reports</li>
+    <li>A companion Android app for billing from the counter over the shop's own wifi</li>
+  </ul>
+
+  <h2>Backups</h2>
+  <p>Backups are encrypted on the computer before they go anywhere, using a
+  passphrase only the shopkeeper knows. They can be written to a folder, a pen
+  drive, or — if the shopkeeper connects one — their own Google Drive.</p>
+  <p>When Google Drive is connected, the app asks for the narrowest permission
+  Google offers: it can see and change only the files it created itself, and is
+  blind to everything else in the account.</p>
+
+  <h2>Privacy</h2>
+  <p>What the app does and does not send anywhere is set out in the
+  <a href="privacy.html">privacy policy</a>.</p>
+
+  <footer>
+    <p>Business Suite is made by Aplite.<br>
+    Questions: <a href="mailto:ganeshjalor@gmail.com">ganeshjalor@gmail.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
