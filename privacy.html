@@ -85,8 +85,19 @@
 
   <h2>Google Drive</h2>
   <p>Connecting Google Drive is optional and off until the shopkeeper connects
-  it. It is used for one thing: storing backup files that the app itself
-  creates.</p>
+  it. Two kinds of file are stored there, both created by the app and both
+  encrypted on the shopkeeper's computer before they are uploaded:</p>
+  <ul>
+    <li><strong>Backups</strong> of the whole database, sealed with the
+    shopkeeper's own backup passphrase.</li>
+    <li><strong>One small read-only copy for the shop's phone</strong>, so it
+    can show stock and account balances while the computer is switched off.
+    It holds item names and selling prices, quantities in stock, what each
+    customer owes, and each account's recent entries. It never holds what the
+    goods cost the shop. It is sealed with a key held only by the shopkeeper's
+    computer and the phones he has paired, and is shared by an unguessable link
+    — anyone who obtained that link would download a file they cannot read.</li>
+  </ul>
 
   <table>
     <tr><th>Permission asked for</th><th>What it allows</th></tr>
@@ -105,8 +116,8 @@
   <p>Aplite does not receive the backup files, their contents, or any list of
   them. They go from the shopkeeper's computer to the shopkeeper's own Google
   Drive.</p>
-  <p>Data obtained through Google APIs is used only to provide the backup
-  feature described here. It is never transferred to anyone else, never used
+  <p>Data obtained through Google APIs is used only to provide the two features
+  described here — backup, and the read-only copy for the shop's own phone. It is never transferred to anyone else, never used
   for advertising, and never used to train any model. Google's own
   <a href="https://developers.google.com/terms/api-services-user-data-policy">API
   Services User Data Policy</a>, including its Limited Use requirements, is
@@ -135,7 +146,7 @@
     <li>No business data is sold, rented or shared with third parties</li>
     <li>No advertising, and no advertising identifiers</li>
     <li>No analytics or usage tracking is collected from the app</li>
-    <li>No Google account data is read beyond the app's own backup files</li>
+    <li>No Google account data is read beyond the app's own files described above</li>
   </ul>
 
   <h2>Removing access</h2>
@@ -144,8 +155,9 @@
     stored permission is deleted from the computer.</li>
     <li>At Google: <a href="https://myaccount.google.com/permissions">Third-party
     apps with account access</a>, where the grant can be removed entirely.</li>
-    <li>Backup files already in the Drive belong to the shopkeeper and can be
-    deleted from Google Drive at any time.</li>
+    <li>Files already in the Drive belong to the shopkeeper and can be deleted
+    from Google Drive at any time — that includes withdrawing the phone copy's
+    sharing link.</li>
   </ul>
   <p>Removing access does not delete anything from the shop's own computer.</p>
 
