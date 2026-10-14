@@ -269,7 +269,28 @@ section { padding-block: clamp(4rem, 9vw, 7.5rem); }
 .tab[aria-selected="true"] b { color: var(--ink); }
 .tab .kbd { font-size: .68rem; }
 .tab:hover:not([aria-selected="true"]) { background: color-mix(in srgb, var(--surface) 60%, transparent); }
-.screen { min-width: 0; position: sticky; top: 90px; }
+.screen { min-width: 0; }
+/* The tour holds still while the page scrolls through it: one step per part. */
+html { scroll-padding-top: 64px; }
+.tour-track { position: relative; height: calc(var(--steps, 8) * 60vh + 100vh - 64px); }
+.tour-pin {
+  position: sticky;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  height: calc(100vh - 64px);
+  height: calc(100svh - 64px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.tour-pin .wrap { width: 100%; }
+.tour-pin .tab { padding: .7rem 1rem; }
+.tour-pin .tabs { gap: .2rem; }
+.snap { position: absolute; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
+.frame-bar { align-items: center; }
+.step { margin-left: auto; font: 500 .78rem var(--font-mono); color: var(--muted); }
+.step b { color: var(--ink); }
+.meter { height: 3px; background: var(--line); }
+.meter i { display: block; height: 100%; width: 12.5%; background: var(--amber); transition: width .35s ease; }
 .frame {
   border-radius: 14px;
   overflow: hidden;
@@ -455,8 +476,8 @@ footer a { color: var(--muted); }
 
 @media (max-width: 960px) {
   .hero-grid, .tour, .gst { grid-template-columns: 1fr; }
-  .screen { position: static; }
-  .tabs { flex-direction: row; overflow-x: auto; padding-bottom: .3rem; }
+  .tabs { flex-direction: row; overflow-x: auto; padding-bottom: .3rem; scrollbar-width: none; }
+  .tour { gap: 1rem; }
   .tab { flex: none; width: 230px; }
   .tab span { max-height: 9rem; }
   .plans, .safety, .truths, .phone-notes { grid-template-columns: 1fr; }
@@ -612,14 +633,27 @@ footer a { color: var(--muted); }
       <h2>Every part of the day, already built.</h2>
       <p>Real screens from Business Suite, with demo figures. Pick a part to look at it, and click the screen to see it full size.</p>
     </div>
-    <div class="tour">
-      <div class="tabs" role="tablist" aria-label="Parts of the app" id="tabs"></div>
-      <div class="screen">
-        <div class="frame">
-          <div class="frame-bar"><i></i><i></i><i></i></div>
-          <img id="shot" src="shots/02-sale-bill-keyboard.png" alt="A sale bill typed by keyboard" width="1366" height="768">
+  </div>
+  <!--
+    Scroll walks the tour: the block stays on screen and each step of
+    scrolling brings the next part, and the page moves on after the last.
+    The track's height is one step per part; the markers give each step a
+    gentle snap.
+  -->
+  <div class="tour-track" id="track">
+    <div class="tour-pin">
+      <div class="wrap">
+        <div class="tour">
+          <div class="tabs" role="tablist" aria-label="Parts of the app" id="tabs"></div>
+          <div class="screen">
+            <div class="frame">
+              <div class="frame-bar"><i></i><i></i><i></i><span class="step" id="step"><b id="step-now">1</b> / 8</span></div>
+              <img id="shot" src="shots/02-sale-bill-keyboard.png" alt="A sale bill typed by keyboard" width="1366" height="768">
+              <div class="meter"><i id="meter"></i></div>
+            </div>
+            <p class="caption" id="cap"></p>
+          </div>
         </div>
-        <p class="caption" id="cap"></p>
       </div>
     </div>
   </div>
@@ -900,10 +934,10 @@ footer a { color: var(--muted); }
     b.id = "tab-" + t.id;
     b.setAttribute("role", "tab");
     b.innerHTML = "<b>" + t.title + (t.key ? ' <span class="kbd">' + t.key + "</span>" : "") + "</b><span>" + t.text + "</span>";
-    b.addEventListener("click", function () { pick(i, true); });
+    b.addEventListener("click", function () { goTo(i); });
     b.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); pick((i + 1) % TOUR.length, true, true); }
-      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); pick((i - 1 + TOUR.length) % TOUR.length, true, true); }
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); goTo((i + 1) % TOUR.length, true); }
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); goTo((i - 1 + TOUR.length) % TOUR.length, true); }
     });
     tabs.appendChild(b);
     return b;
@@ -916,6 +950,14 @@ footer a { color: var(--muted); }
     buttons.forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); b.tabIndex = j === i ? 0 : -1; });
     if (focus) buttons[i].focus();
     var t = TOUR[i];
+    document.getElementById("step-now").textContent = String(i + 1);
+    document.getElementById("meter").style.width = ((i + 1) / TOUR.length) * 100 + "%";
+    // Keep the chosen tab in view on a phone, where the tabs scroll sideways
+    // -- without moving the page itself.
+    var b = buttons[i];
+    if (tabs.scrollWidth > tabs.clientWidth) {
+      tabs.scrollTo({ left: b.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+    }
     shot.classList.add("fade");
     setTimeout(function () {
       shot.src = t.src;
@@ -925,11 +967,40 @@ footer a { color: var(--muted); }
     shot.onload = function () { shot.classList.remove("fade"); };
   }
   pick(0);
-  // Walk the tour slowly until somebody picks a part themselves.
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!reduce) {
-    setInterval(function () { if (!userPicked && !document.hidden) pick((current + 1) % TOUR.length); }, 6500);
+
+  /* ---------- scroll walks the tour ---------- */
+  var track = document.getElementById("track");
+  track.style.setProperty("--steps", String(TOUR.length));
+  // One gentle snap point per part, so a flick of the wheel lands on a part.
+  TOUR.forEach(function (_, i) {
+    var s = document.createElement("div");
+    s.className = "snap";
+    s.style.top = (i * 60) + "vh";
+    track.appendChild(s);
+  });
+  function stepPx() { return window.innerHeight * 0.6; }
+  function onScroll() {
+    var r = track.getBoundingClientRect();
+    var into = -r.top + 1;
+    var i = Math.floor(into / stepPx());
+    pick(Math.max(0, Math.min(TOUR.length - 1, i)));
   }
+  var ticking = false;
+  window.addEventListener("scroll", function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; onScroll(); });
+  }, { passive: true });
+  window.addEventListener("resize", onScroll);
+  // A tab is a place in the scroll: pressing it scrolls there.
+  function goTo(i, focus) {
+    var top = track.getBoundingClientRect().top + window.scrollY + i * stepPx() + 2;
+    window.scrollTo({ top: top, behavior: reduce ? "auto" : "smooth" });
+    pick(i);
+    if (focus) buttons[i].focus({ preventScroll: true });
+  }
+  document.documentElement.style.scrollSnapType = "y proximity";
   TOUR.forEach(function (t) { var im = new Image(); im.src = t.src; });
 
   /* Copy the WhatsApp number; where the clipboard is refused, select it. */
