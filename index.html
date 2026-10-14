@@ -2,102 +2,1050 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Billing, stock, party balances and the day's cash for your shop, on your own computer. WhatsApp bills, an Android app, and 15 days free.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Business Suite: the whole shop, on one keyboard">
+<meta property="og:description" content="Billing, stock, party balances and the day's cash for your shop, on your own computer. WhatsApp bills, an Android app, and 15 days free.">
+<meta property="og:url" content="https://ganeshjalor-ux.github.io/business-suite-site/">
+<meta property="og:image" content="https://ganeshjalor-ux.github.io/business-suite-site/shots/02-sale-bill-keyboard.png">
+<meta name="twitter:card" content="summary_large_image">
 <title>Business Suite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-  :root {
-    color-scheme: light dark;
-    --ink: #16181d;
-    --soft: #5c6270;
-    --line: #e3e6ec;
-    --paper: #ffffff;
-    --ground: #f6f7f9;
-    --accent: #1e4fd8;
+/* Layout: "the counter at night" -- one navy hero band ruled like a ledger page, with a live
+   bill typing itself; everything after it is quiet white paper with the app's own screens. */
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --ink: #0e1a2e;
+  --muted: #59647a;
+  --line: #dde3ee;
+  --navy: #14305c;
+  --navy-deep: #0d2142;
+  --navy-ink: #e9eef8;
+  --navy-muted: #a7b6d3;
+  --amber: #f2a516;
+  --amber-soft: #fff4dc;
+  --green: #0f9d58;
+  --red: #d93025;
+  --key-top: #ffffff;
+  --key-side: #c9d1df;
+  --shadow: 0 1px 2px rgba(14, 26, 46, .06), 0 12px 32px -12px rgba(14, 26, 46, .18);
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08101d;
+    --surface: #101b2f;
+    --ink: #e8edf7;
+    --muted: #97a3bb;
+    --line: #22314d;
+    --navy: #0f2447;
+    --navy-deep: #091733;
+    --navy-ink: #e9eef8;
+    --navy-muted: #9fb0cf;
+    --amber: #f5b23a;
+    --amber-soft: #2a2210;
+    --green: #2fbf7a;
+    --red: #ef5b4f;
+    --key-top: #1a2742;
+    --key-side: #0b1426;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 36px -14px rgba(0, 0, 0, .6);
+    color-scheme: dark;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ink: #e8eaf0;
-      --soft: #9aa1b1;
-      --line: #2a2f3a;
-      --paper: #171a21;
-      --ground: #0f1116;
-      --accent: #7d9bff;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--ground);
-    color: var(--ink);
-    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  main {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: 3.5rem 1.25rem 4rem;
-  }
-  h1 { font-size: 2rem; margin: 0 0 .3rem; letter-spacing: -.01em; }
-  .tag { color: var(--soft); margin: 0 0 2.5rem; font-size: 1.05rem; }
-  h2 { font-size: 1.1rem; margin: 2.5rem 0 .6rem; }
-  p { margin: 0 0 1rem; }
-  ul { margin: 0 0 1rem; padding-left: 1.2rem; }
-  li { margin-bottom: .4rem; }
-  .card {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 1.25rem 1.4rem;
-    margin: 0 0 1rem;
-  }
-  a { color: var(--accent); }
-  footer {
-    margin-top: 3rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
-    color: var(--soft);
-    font-size: .9rem;
-  }
+}
+:root[data-theme="dark"] {
+  --bg: #08101d;
+  --surface: #101b2f;
+  --ink: #e8edf7;
+  --muted: #97a3bb;
+  --line: #22314d;
+  --navy: #0f2447;
+  --navy-deep: #091733;
+  --navy-ink: #e9eef8;
+  --navy-muted: #9fb0cf;
+  --amber: #f5b23a;
+  --amber-soft: #2a2210;
+  --green: #2fbf7a;
+  --red: #ef5b4f;
+  --key-top: #1a2742;
+  --key-side: #0b1426;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 14px 36px -14px rgba(0, 0, 0, .6);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -.02em; }
+p { margin: 0; }
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding-inline: max(16px, 4vw); }
+.eyebrow {
+  font: 600 .74rem/1 var(--font-body);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- keycap: the one detail only this app has ---------- */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9em;
+  padding: .18em .5em .22em;
+  font: 700 .78em/1 var(--font-mono);
+  color: var(--ink);
+  background: var(--key-top);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 var(--key-side);
+  white-space: nowrap;
+}
+.hero .kbd { color: var(--navy-deep); background: #f6f8fc; border-color: #c4cee0; box-shadow: 0 2px 0 #8796b3; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: color-mix(in srgb, var(--navy-deep) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.nav .wrap { display: flex; align-items: center; gap: 1.5rem; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: .6rem; color: var(--navy-ink); text-decoration: none; font: 700 1.05rem var(--font-display); }
+.brand-mark {
+  display: grid; place-items: center;
+  width: 34px; height: 34px; border-radius: 9px;
+  background: var(--amber); color: var(--navy-deep);
+  font: 800 .85rem var(--font-display);
+}
+.nav-links { display: flex; gap: 1.4rem; margin-left: auto; }
+.nav-links a { color: var(--navy-muted); text-decoration: none; font-weight: 500; font-size: .94rem; }
+.nav-links a:hover { color: var(--navy-ink); }
+.btn {
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .8rem 1.25rem;
+  border-radius: 12px;
+  font: 600 .98rem var(--font-body);
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.btn-amber { background: var(--amber); color: #1b1305; box-shadow: 0 8px 24px -10px rgba(242, 165, 22, .8); }
+.btn-amber:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(242, 165, 22, .9); }
+.btn-ghost { color: var(--navy-ink); border-color: rgba(255, 255, 255, .25); }
+.btn-ghost:hover { background: rgba(255, 255, 255, .08); }
+.nav .btn { padding: .6rem 1rem; font-size: .9rem; }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  color: var(--navy-ink);
+  background:
+    radial-gradient(1100px 520px at 78% 30%, rgba(242, 165, 22, .14), transparent 60%),
+    linear-gradient(180deg, var(--navy-deep), var(--navy));
+  overflow: hidden;
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 7rem);
+}
+.hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero-copy { min-width: 0; padding-left: clamp(.5rem, 2vw, 1.5rem); }
+.hero h1 {
+  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+  line-height: 1.02;
+  font-weight: 800;
+  margin-block: 1rem 1.3rem;
+}
+.hero h1 em { font-style: normal; color: var(--amber); }
+.lede { font-size: clamp(1.05rem, 1.6vw, 1.22rem); color: var(--navy-muted); max-width: 33rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+.trust { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin-top: 2rem; color: var(--navy-muted); font-size: .9rem; }
+.trust span { display: inline-flex; align-items: center; gap: .45rem; }
+.trust span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+
+/* the live bill */
+.stage { position: relative; min-width: 0; }
+.window {
+  position: relative;
+  background: #ffffff;
+  color: #13203a;
+  border-radius: 14px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .08);
+  overflow: hidden;
+  transform: perspective(1400px) rotateY(-7deg) rotateX(3deg);
+  transition: transform .8s cubic-bezier(.2, .7, .2, 1);
+  font-family: var(--font-body);
+}
+.stage:hover .window { transform: perspective(1400px) rotateY(-2deg) rotateX(1deg); }
+.win-bar { display: flex; align-items: center; gap: .6rem; background: #14305c; color: #fff; padding: .55rem .8rem; font-size: .78rem; }
+.win-tag { background: #fff; color: #14305c; font-weight: 700; padding: .15rem .55rem; border-radius: 4px; letter-spacing: .04em; }
+.win-no { font-family: var(--font-mono); opacity: .85; }
+.win-date { margin-left: auto; opacity: .8; }
+.win-party { display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; font-size: .8rem; border-bottom: 1px solid #e4e9f2; }
+.win-party b { background: #fdf1cf; border: 1px solid #ecd28b; padding: .2rem .55rem; border-radius: 4px; font-weight: 600; min-width: 9.5rem; }
+.win-party small { color: #6b7488; }
+.bill { width: 100%; border-collapse: collapse; font-size: .78rem; font-variant-numeric: tabular-nums; }
+.bill th { background: #102a52; color: #dfe7f5; font-weight: 600; font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; padding: .45rem .55rem; text-align: right; }
+.bill th:nth-child(1), .bill th:nth-child(2) { text-align: left; }
+.bill td { padding: .48rem .55rem; border-bottom: 1px solid #edf0f6; text-align: right; white-space: nowrap; }
+.bill td:nth-child(1) { color: #8a93a6; text-align: left; width: 1.4rem; }
+.bill td:nth-child(2) { text-align: left; width: 100%; }
+.bill tr.typing td { background: #fff6dd; }
+.bill tr.typing td:nth-child(2) { box-shadow: inset 0 0 0 1.5px #d39a12; }
+.caret { display: inline-block; width: 1.5px; height: 1em; background: #13203a; vertical-align: -2px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.win-foot { display: flex; align-items: baseline; gap: 1rem; padding: .7rem .8rem; border-top: 2px solid #14305c; font-size: .8rem; }
+.win-foot .label { font-weight: 700; letter-spacing: .04em; }
+.win-total { margin-left: auto; font: 700 1.15rem var(--font-mono); }
+.win-keys { display: flex; flex-wrap: wrap; gap: .4rem .9rem; padding: .55rem .8rem; background: #f1f4f9; font-size: .7rem; color: #5a6478; }
+.win-keys .kbd { font-size: .64rem; }
+.win-keys .lit { color: #13203a; font-weight: 600; }
+.win-keys .lit .kbd { background: #f2a516; border-color: #c88608; box-shadow: 0 2px 0 #9b6704; color: #1b1305; }
+
+.toast {
+  position: absolute;
+  right: -6px; bottom: -26px;
+  display: flex; align-items: center; gap: .7rem;
+  background: #ffffff; color: #13203a;
+  border-radius: 14px;
+  padding: .75rem 1rem;
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .55);
+  font-size: .85rem;
+  transition: transform .5s cubic-bezier(.2, .8, .2, 1.2), opacity .4s ease;
+}
+.toast i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #25d366; color: #fff; font-style: normal; font-weight: 800; }
+.toast small { display: block; color: #6b7488; font-size: .74rem; }
+.toast.hide { transform: translateY(14px) scale(.96); opacity: 0; }
+
+/* ---------- key marquee ---------- */
+.keys-strip { background: var(--navy-deep); border-block: 1px solid rgba(255, 255, 255, .06); overflow: hidden; }
+.marquee { display: flex; gap: 2.6rem; padding-block: 1.05rem; width: max-content; animation: slide 46s linear infinite; }
+.marquee span { display: inline-flex; align-items: center; gap: .6rem; color: var(--navy-muted); font-size: .92rem; white-space: nowrap; }
+.marquee .kbd { color: var(--navy-deep); background: #f6f8fc; border-color: #c4cee0; box-shadow: 0 2px 0 #8796b3; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- sections ---------- */
+section { padding-block: clamp(4rem, 9vw, 7.5rem); }
+.head { max-width: 46rem; margin-bottom: clamp(2rem, 4vw, 3.2rem); }
+.head h2 { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.06; font-weight: 800; margin-top: .8rem; }
+.head p { color: var(--muted); font-size: 1.1rem; margin-top: 1rem; max-width: 40rem; }
+
+/* tour: tabs swap a real screen */
+.tour { display: grid; grid-template-columns: 300px 1fr; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: start; }
+.tabs { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.tab {
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: .95rem 1.05rem;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: background .25s ease, border-color .25s ease;
+}
+.tab b { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font: 600 1.02rem var(--font-display); }
+.tab span { display: block; color: var(--muted); font-size: .9rem; margin-top: .3rem; line-height: 1.45; max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+.tab[aria-selected="true"] { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow); }
+.tab[aria-selected="true"] span { max-height: 9rem; }
+.tab[aria-selected="true"] b { color: var(--ink); }
+.tab .kbd { font-size: .68rem; }
+.tab:hover:not([aria-selected="true"]) { background: color-mix(in srgb, var(--surface) 60%, transparent); }
+.screen { min-width: 0; position: sticky; top: 90px; }
+.frame {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.frame-bar { display: flex; gap: 6px; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+.frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+/* The whole screen, always: the picture is held to the window's height and
+   never cropped, so a short laptop screen shows all of it, smaller. */
+.frame img {
+  width: 100%;
+  height: auto;
+  max-height: min(58vh, 560px);
+  object-fit: contain;
+  background: var(--surface);
+  cursor: zoom-in;
+  transition: opacity .35s ease;
+}
+.frame img.fade { opacity: .15; }
+.zoom {
+  position: fixed; inset: 0; z-index: 50;
+  display: grid; place-items: center;
+  padding: max(16px, 3vw);
+  background: rgba(5, 10, 20, .86);
+  cursor: zoom-out;
+}
+.zoom img { max-width: 100%; max-height: 100%; border-radius: 10px; box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+.caption { margin-top: .9rem; color: var(--muted); font-size: .92rem; }
+.caption .kbd { font-size: .7rem; }
+
+/* three plain truths */
+.truths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.truth { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.6rem; min-width: 0; }
+.truth h3 { font-size: 1.25rem; margin-bottom: .55rem; }
+.truth p { color: var(--muted); }
+.truth .big { font: 800 2.3rem/1 var(--font-display); color: var(--amber); margin-bottom: .9rem; letter-spacing: -.03em; }
+
+/* phone */
+.phones-wrap { background: linear-gradient(180deg, var(--bg), var(--surface)); }
+.phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(1rem, 3vw, 2.4rem); flex-wrap: wrap; }
+.phone {
+  width: 252px;
+  max-width: 100%;
+  border-radius: 38px;
+  padding: 10px;
+  background: #0b1222;
+  box-shadow: 0 0 0 2px #2a3550, 0 50px 80px -40px rgba(14, 26, 46, .55);
+  animation: float 7s ease-in-out infinite;
+}
+.phone:nth-child(2) { animation-delay: -2.3s; transform: translateY(-28px); }
+.phone:nth-child(3) { animation-delay: -4.6s; }
+@keyframes float { 50% { translate: 0 -10px; } }
+.ph {
+  position: relative;
+  height: 512px;
+  border-radius: 29px;
+  overflow: hidden;
+  background: #f2f4f8;
+  color: #1a1d29;
+  font: 400 12px/1.4 var(--font-body);
+  display: flex; flex-direction: column;
+}
+.ph-status { display: flex; justify-content: space-between; padding: 9px 18px 4px; font: 600 10.5px var(--font-body); color: #1a1d29; }
+.ph-notch { position: absolute; top: 7px; left: 50%; translate: -50% 0; width: 78px; height: 20px; background: #0b1222; border-radius: 12px; }
+.ph-title { padding: 8px 14px 10px; display: flex; align-items: center; justify-content: space-between; }
+.ph-title b { font: 700 19px var(--font-display); letter-spacing: -.01em; }
+.chip { display: inline-block; font-size: 9.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #eaf0ff; color: #1e4fd8; }
+.ph-search { margin: 0 12px 8px; background: #fff; border: 1px solid #e5e8f0; border-radius: 10px; padding: 8px 10px; color: #8a92a6; }
+.ph-list { flex: 1; overflow: hidden; padding: 0 12px; display: flex; flex-direction: column; gap: 7px; }
+.ph-row { display: flex; align-items: center; gap: 9px; background: #fff; border-radius: 12px; padding: 9px 10px; box-shadow: 0 2px 6px rgba(11, 17, 48, .06); }
+.av { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #eaf0ff; color: #1e4fd8; font-weight: 700; font-size: 11px; flex: none; }
+.ph-row .who { min-width: 0; flex: 1; }
+.ph-row .who b { display: block; font-weight: 600; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ph-row .who small { color: #6b7280; font-size: 10px; }
+.amt { font: 700 12px var(--font-mono); text-align: right; }
+.amt small { display: block; font: 500 9px var(--font-body); color: #6b7280; }
+.amt.in { color: #0f9d58; }
+.ph-tabs { display: flex; justify-content: space-around; background: #fff; border-top: 1px solid #e5e8f0; padding: 8px 4px 12px; font-size: 9.5px; color: #6b7280; }
+.ph-tabs span { display: grid; justify-items: center; gap: 3px; }
+.ph-tabs span::before { content: ""; width: 18px; height: 4px; border-radius: 2px; background: #d6dbe6; }
+.ph-tabs .on { color: #1e4fd8; font-weight: 700; }
+.ph-tabs .on::before { background: #1e4fd8; }
+.fab { position: absolute; right: 16px; bottom: 64px; width: 46px; height: 46px; border-radius: 50%; background: #1e4fd8; color: #fff; display: grid; place-items: center; font-size: 24px; box-shadow: 0 10px 20px -8px rgba(30, 79, 216, .8); }
+.line { background: #fff; border-radius: 12px; padding: 9px 10px; box-shadow: 0 2px 6px rgba(11, 17, 48, .06); }
+.line .top { display: flex; justify-content: space-between; gap: 6px; font-weight: 600; }
+.line .mid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px; }
+.line .mid div { background: #f2f4f8; border-radius: 6px; padding: 3px 5px; }
+.line .mid small { display: block; font-size: 8.5px; color: #6b7280; }
+.line .mid b { font: 600 10.5px var(--font-mono); }
+.stockmark { font-size: 9.5px; color: #6b7280; margin-top: 4px; }
+.ph-total { margin: 8px 12px 0; background: #fff; border-radius: 12px; padding: 10px; display: flex; justify-content: space-between; align-items: center; }
+.ph-total b { font: 800 16px var(--font-mono); }
+.ph-save { margin: 8px 12px 12px; background: #1e4fd8; color: #fff; border-radius: 12px; text-align: center; padding: 11px; font-weight: 700; }
+.tag-red { color: #d93025; background: #fceae9; }
+.tag-amber { color: #b45309; background: #fdf1e0; }
+.tag-grey { color: #374151; background: #eef0f4; }
+.phone-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
+.phone-notes div { min-width: 0; }
+.phone-notes b { display: block; font: 700 1.05rem var(--font-display); margin-bottom: .3rem; }
+.phone-notes p { color: var(--muted); font-size: .95rem; }
+
+/* GST */
+.gst {
+  display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
+  padding: clamp(1.6rem, 4vw, 3rem); box-shadow: var(--shadow);
+}
+.gst > div { min-width: 0; }
+.soon { display: inline-flex; align-items: center; gap: .45rem; font: 700 .76rem var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--amber); background: var(--amber-soft); padding: .4rem .7rem; border-radius: 999px; }
+.soon::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); animation: pulse 1.8s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.6); opacity: .4; } }
+.gst h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.08; font-weight: 800; margin-top: 1rem; }
+.gst p { color: var(--muted); margin-top: .9rem; }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.checks li { display: flex; gap: .75rem; align-items: flex-start; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 14px; }
+.checks li::before { content: ""; flex: none; margin-top: .45rem; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--muted); }
+.checks li.done::before { background: var(--green); border-color: var(--green); }
+.checks small { display: block; color: var(--muted); font-size: .85rem; }
+
+/* safety */
+.safety { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; min-width: 0; transition: transform .3s ease, box-shadow .3s ease; }
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.card h3 { font-size: 1.15rem; margin-bottom: .5rem; }
+.card p { color: var(--muted); font-size: .95rem; }
+.card .icon { width: 42px; height: 42px; border-radius: 12px; background: var(--amber-soft); display: grid; place-items: center; margin-bottom: 1rem; }
+.card .icon svg { width: 22px; height: 22px; stroke: var(--amber); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* pricing */
+.pricing-wrap { background: var(--navy-deep); color: var(--navy-ink); position: relative; overflow: hidden; }
+.pricing-wrap::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 31px, rgba(255, 255, 255, .035) 31px 32px); pointer-events: none; }
+.pricing-wrap .head p { color: var(--navy-muted); }
+.plans { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-items: stretch; }
+.plan { display: flex; flex-direction: column; gap: 1rem; border-radius: 22px; padding: 1.9rem 1.7rem; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .1); min-width: 0; }
+.plan.best { background: #ffffff; color: #0e1a2e; border-color: transparent; box-shadow: 0 40px 80px -30px rgba(242, 165, 22, .5); transform: translateY(-10px); }
+.plan h3 { font-size: 1.15rem; }
+.price { font: 800 clamp(2.4rem, 4vw, 3.2rem)/1 var(--font-display); letter-spacing: -.03em; }
+.price small { font: 500 1rem var(--font-body); letter-spacing: 0; opacity: .75; }
+.per { font-size: .9rem; color: var(--navy-muted); }
+.plan.best .per { color: #59647a; }
+.badge { align-self: flex-start; font: 700 .72rem var(--font-body); letter-spacing: .1em; text-transform: uppercase; background: var(--amber); color: #1b1305; padding: .35rem .65rem; border-radius: 999px; }
+.plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; font-size: .95rem; }
+.plan li { display: flex; gap: .6rem; }
+.plan li::before { content: "✓"; color: var(--amber); font-weight: 800; }
+.plan.best li::before { color: #c27f00; }
+.plan .btn { justify-content: center; margin-top: auto; }
+.plan .btn-ghost { color: var(--navy-ink); }
+.promise { position: relative; margin-top: 2.2rem; text-align: center; color: var(--navy-muted); font-size: .98rem; }
+.promise b { color: var(--navy-ink); }
+
+/* faq */
+.faq { display: grid; grid-template-columns: repeat(2, 1fr); gap: .9rem 1.2rem; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.25rem; min-width: 0; }
+summary { cursor: pointer; font: 600 1.02rem var(--font-display); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--amber); font-size: 1.3rem; line-height: 1; transition: transform .25s ease; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--muted); margin-top: .7rem; }
+
+/* cta */
+.cta { text-align: center; }
+.cta h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.04; font-weight: 800; }
+.cta p { color: var(--muted); font-size: 1.1rem; margin: 1rem auto 0; max-width: 34rem; }
+.cta .btn { margin-top: 2rem; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 2rem; }
+.cta .cta-actions .btn { margin-top: 0; }
+.btn-line { color: var(--ink); border-color: var(--line); background: var(--surface); }
+.btn-line:hover { border-color: var(--amber); }
+.dl-note { font-size: .88rem !important; margin-top: .9rem !important; }
+.copy { font: 600 .8rem var(--font-body); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; padding: .35rem .7rem; cursor: pointer; }
+.copy:hover { border-color: var(--amber); }
+.contact { display: inline-flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: center; margin-top: 1.4rem; color: var(--muted); }
+.contact code { font: 600 1rem var(--font-mono); color: var(--ink); background: var(--surface); border: 1px dashed var(--line); padding: .35rem .7rem; border-radius: 8px; }
+footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; }
+footer a { color: var(--muted); }
+
+/* reveal: visible at rest, a small lift when it arrives */
+.reveal { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.reveal.below { transform: translateY(26px); }
+
+@media (max-width: 960px) {
+  .hero-grid, .tour, .gst { grid-template-columns: 1fr; }
+  .screen { position: static; }
+  .tabs { flex-direction: row; overflow-x: auto; padding-bottom: .3rem; }
+  .tab { flex: none; width: 230px; }
+  .tab span { max-height: 9rem; }
+  .plans, .safety, .truths, .phone-notes { grid-template-columns: 1fr; }
+  .plan.best { transform: none; }
+  .faq { grid-template-columns: 1fr; }
+  .window { transform: none; }
+  .phone:nth-child(2) { transform: none; }
+}
+@media (max-width: 640px) {
+  /* A phone reads at arm's length: everything a step smaller. */
+  body { font-size: .93rem; }
+  section { padding-block: 3.2rem; }
+  .hero { padding-block: 2.4rem 3rem; }
+  .hero h1 { font-size: 2.15rem; margin-block: .8rem 1rem; }
+  .lede { font-size: .98rem; }
+  .eyebrow { font-size: .66rem; }
+  .head { margin-bottom: 1.6rem; }
+  .head h2 { font-size: 1.65rem; }
+  .head p { font-size: .97rem; }
+  .btn { padding: .7rem 1.05rem; font-size: .92rem; }
+  .trust { font-size: .82rem; margin-top: 1.4rem; }
+  .truth { padding: 1.25rem; }
+  .truth .big { font-size: 1.75rem; }
+  .truth h3, .card h3 { font-size: 1.05rem; }
+  .card p, .truth p, .phone-notes p, details p { font-size: .9rem; }
+  .tab b { font-size: .95rem; }
+  .tab span { font-size: .84rem; }
+  .gst h2 { font-size: 1.55rem; }
+  .price { font-size: 2.1rem; }
+  .plan { padding: 1.5rem 1.3rem; }
+  summary { font-size: .95rem; }
+  .cta h2 { font-size: 1.8rem; }
+  .cta p { font-size: .97rem; }
+  .marquee span { font-size: .84rem; }
+  .nav-links { display: none; }
+  .nav .btn { margin-left: auto; }
+  .bill th:nth-child(4), .bill td:nth-child(4), .bill th:nth-child(5), .bill td:nth-child(5) { display: none; }
+  .toast { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal.below { transform: none; }
+}
 </style>
 </head>
 <body>
-<main>
-  <h1>Business Suite</h1>
-  <p class="tag">Billing and accounts for a shop, running on the shop's own computer.</p>
 
-  <div class="card">
-    <p><strong>Business Suite is a Windows desktop application.</strong> It handles
-    sales and purchase bills, customer and supplier accounts, stock, and the day
-    book for a single shop.</p>
-    <p>The shop's data lives in an encrypted database file on the shopkeeper's own
-    computer. It is not hosted, and there is no account to sign up for.</p>
+
+<!-- ======================= NAV ======================= -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="brand-mark">BS</span>Business Suite</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#tour">Features</a>
+      <a href="#phone">Phone app</a>
+      <a href="#gst">GST</a>
+      <a href="#safety">Safety</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn btn-amber" href="#start">Download free</a>
   </div>
+</header>
 
-  <h2>What it does</h2>
-  <ul>
-    <li>Sales invoices, credit notes, purchases and debit notes, printed on A4 or A5</li>
-    <li>Customer and supplier ledgers, outstanding balances, party statements</li>
-    <li>Stock by item and godown, with FIFO costing</li>
-    <li>Day book, balance sheet and reports</li>
-    <li>A companion Android app for billing from the counter over the shop's own wifi</li>
-  </ul>
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Billing · Stock · Udhaar · Day's cash</span>
+      <h1>The whole shop,<br>on <em>one keyboard</em>.</h1>
+      <p class="lede">Bills, stock, party balances and the day's cash for your shop — on your own computer, with your own data. Type a bill without touching the mouse, send it on WhatsApp in one key, and close the day knowing every rupee.</p>
+      <div class="hero-actions">
+        <a class="btn btn-amber" href="https://github.com/ganeshjalor-ux/business-suite-site/releases/latest/download/Business-Suite-setup.exe">Download the free trial <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="#tour">See the app</a>
+      </div>
+      <div class="trust">
+        <span>Works without internet</span>
+        <span>Data stays on your computer</span>
+        <span>Android phone app</span>
+      </div>
+    </div>
 
-  <h2>Backups</h2>
-  <p>Backups are encrypted on the computer before they go anywhere, using a
-  passphrase only the shopkeeper knows. They can be written to a folder, a pen
-  drive, or — if the shopkeeper connects one — their own Google Drive.</p>
-  <p>When Google Drive is connected, the app asks for the narrowest permission
-  Google offers: it can see and change only the files it created itself, and is
-  blind to everything else in the account.</p>
+    <div class="stage" aria-label="A sale bill being typed">
+      <div class="window">
+        <div class="win-bar"><span class="win-tag">SALE</span><span class="win-no">No. INV-0043</span><span class="win-date">Wednesday</span></div>
+        <div class="win-party">Party <b>XYZ Electricals</b> <small>Outstanding before this: ₹0.00</small></div>
+        <table class="bill">
+          <thead><tr><th>#</th><th>Item name</th><th>Qty</th><th>Rate</th><th>Disc %</th><th>Amount</th></tr></thead>
+          <tbody id="lines">
+            <tr><td>1</td><td>LED Panel 12W</td><td>30</td><td>320</td><td>0</td><td>9,600.00</td></tr>
+            <tr><td>2</td><td>Track Light 20W</td><td>6</td><td>1,250</td><td>0</td><td>7,500.00</td></tr>
+            <tr><td>3</td><td>Profile 17mm</td><td>25</td><td>210</td><td>0</td><td>5,250.00</td></tr>
+          </tbody>
+        </table>
+        <div class="win-foot"><span class="label">TOTAL</span><span id="count">3 items</span><span class="win-total" id="total">₹22,350.00</span></div>
+        <div class="win-keys">
+          <span id="k-enter"><span class="kbd">Enter</span> next field</span>
+          <span><span class="kbd">Alt+I</span> item</span>
+          <span id="k-save"><span class="kbd">F10</span> save + send</span>
+        </div>
+      </div>
+      <div class="toast" id="toast"><i>✓</i><div><b>Bill sent on WhatsApp</b><small>INV-0043 · PDF to XYZ Electricals</small></div></div>
+    </div>
+  </div>
+</section>
 
-  <h2>Privacy</h2>
-  <p>What the app does and does not send anywhere is set out in the
-  <a href="privacy.html">privacy policy</a>.</p>
+<!-- ======================= KEYS ======================= -->
+<div class="keys-strip" aria-hidden="true">
+  <div class="marquee" id="marquee">
+    <span><span class="kbd">Alt+S</span> New sale bill</span>
+    <span><span class="kbd">Enter</span> Next field</span>
+    <span><span class="kbd">Ctrl+A</span> Save</span>
+    <span><span class="kbd">Ctrl+P</span> Save + print</span>
+    <span><span class="kbd">F10</span> Save + send</span>
+    <span><span class="kbd">Alt+V</span> All bills</span>
+    <span><span class="kbd">Alt+P</span> Purchase bill</span>
+    <span><span class="kbd">Alt+L</span> Party details</span>
+    <span><span class="kbd">Alt+I</span> Items</span>
+    <span><span class="kbd">Alt+H</span> Raat ka Hisab</span>
+    <span><span class="kbd">Alt+F2</span> Pick the period</span>
+    <span><span class="kbd">Ctrl+K</span> Go anywhere</span>
+    <span><span class="kbd">F1</span> Every shortcut</span>
+  </div>
+</div>
 
-  <footer>
-    <p>Business Suite is made by Aplite.<br>
-    Questions: <a href="mailto:ganeshjalor@gmail.com">ganeshjalor@gmail.com</a></p>
-  </footer>
-</main>
+<!-- ======================= TRUTHS ======================= -->
+<section>
+  <div class="wrap">
+    <div class="truths">
+      <div class="truth reveal">
+        <div class="big">0 clicks</div>
+        <h3>Made for the counter</h3>
+        <p>Party, item, quantity, rate, Enter. Every screen answers to keys, the way a shop that grew up on keyboard accounting already works. The mouse is there if you want it.</p>
+      </div>
+      <div class="truth reveal">
+        <div class="big">1 key</div>
+        <h3>Bill to WhatsApp</h3>
+        <p>The printed bill goes as a PDF to the party's own number, with the message you choose. What you see before sending is exactly what they get.</p>
+      </div>
+      <div class="truth reveal">
+        <div class="big">₹0.00</div>
+        <h3>Difference at night</h3>
+        <p>Raat ka Hisab puts yesterday, today's money in and out, and what you counted side by side. A short is written down with its reason, not forgotten.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TOUR ======================= -->
+<section id="tour" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Inside the app</span>
+      <h2>Every part of the day, already built.</h2>
+      <p>Real screens from Business Suite, with demo figures. Pick a part to look at it, and click the screen to see it full size.</p>
+    </div>
+    <div class="tour">
+      <div class="tabs" role="tablist" aria-label="Parts of the app" id="tabs"></div>
+      <div class="screen">
+        <div class="frame">
+          <div class="frame-bar"><i></i><i></i><i></i></div>
+          <img id="shot" src="shots/02-sale-bill-keyboard.png" alt="A sale bill typed by keyboard" width="1366" height="768">
+        </div>
+        <p class="caption" id="cap"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PHONE ======================= -->
+<section class="phones-wrap" id="phone">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Business Suite on Android</span>
+      <h2>Your counter, in your pocket.</h2>
+      <p>Scan one QR code from the laptop and the phone is paired. Make a bill at the shelf, see who owes what, check stock before you promise it.</p>
+    </div>
+
+    <div class="phones">
+      <!-- Parties -->
+      <div class="phone" aria-label="Phone app: parties">
+        <div class="ph">
+          <div class="ph-notch"></div>
+          <div class="ph-status"><span>9:41</span><span>Wi-Fi · 82%</span></div>
+          <div class="ph-title"><b>Parties</b><span class="chip">Drive se, 7 minute purana</span></div>
+          <div class="ph-search">Search a party</div>
+          <div class="ph-list">
+            <div class="ph-row"><span class="av">AT</span><span class="who"><b>ABC Traders</b><small>Demo City · 3 open bills</small></span><span class="amt in">₹89,100<small>Receivable</small></span></div>
+            <div class="ph-row"><span class="av">PH</span><span class="who"><b>PQR Hardware</b><small>oldest bill 28 days</small></span><span class="amt in">₹33,425<small>Receivable</small></span></div>
+            <div class="ph-row"><span class="av">XE</span><span class="who"><b>XYZ Electricals</b><small>last paid today</small></span><span class="amt">₹0<small>Settled</small></span></div>
+            <div class="ph-row"><span class="av">LS</span><span class="who"><b>LMN Stores</b><small>2 open bills</small></span><span class="amt in">₹12,950<small>Receivable</small></span></div>
+          </div>
+          <div class="fab">+</div>
+          <div class="ph-tabs"><span class="on">Parties</span><span>Items</span><span>Reports</span><span>More</span></div>
+        </div>
+      </div>
+
+      <!-- Bill -->
+      <div class="phone" aria-label="Phone app: a new bill">
+        <div class="ph">
+          <div class="ph-notch"></div>
+          <div class="ph-status"><span>9:42</span><span>Wi-Fi · 82%</span></div>
+          <div class="ph-title"><b>New bill</b><span class="chip">XYZ Electricals</span></div>
+          <div class="ph-list">
+            <div class="line">
+              <div class="top"><span>LED Panel 12W</span><span>₹3,200</span></div>
+              <div class="mid"><div><small>Qty</small><b>10</b></div><div><small>Rate</small><b>320</b></div><div><small>Disc %</small><b>0</b></div><div><small>Free</small><b>0</b></div></div>
+              <div class="stockmark">Stock 230</div>
+            </div>
+            <div class="line">
+              <div class="top"><span>Track Light 20W</span><span>₹2,375</span></div>
+              <div class="mid"><div><small>Qty</small><b>2</b></div><div><small>Rate</small><b>1,250</b></div><div><small>Disc %</small><b>5</b></div><div><small>Free</small><b>0</b></div></div>
+              <div class="stockmark">Stock 28</div>
+            </div>
+            <div class="line">
+              <div class="top"><span>Street Light 24W</span><span>₹1,650</span></div>
+              <div class="mid"><div><small>Qty</small><b>1</b></div><div><small>Rate</small><b>1,650</b></div><div><small>Disc %</small><b>0</b></div><div><small>Free</small><b>0</b></div></div>
+              <div class="stockmark"><span class="chip tag-amber">Low · 4 left</span></div>
+            </div>
+          </div>
+          <div class="ph-total"><span>Total · 3 items</span><b>₹7,225</b></div>
+          <div class="ph-save">Save</div>
+        </div>
+      </div>
+
+      <!-- Items -->
+      <div class="phone" aria-label="Phone app: items and stock">
+        <div class="ph">
+          <div class="ph-notch"></div>
+          <div class="ph-status"><span>9:43</span><span>Wi-Fi · 82%</span></div>
+          <div class="ph-title"><b>Items</b><span class="chip">8 items</span></div>
+          <div class="ph-search">Search an item</div>
+          <div class="ph-list">
+            <div class="ph-row"><span class="who"><b>LED Bulb 9W</b><small>Main Godown</small></span><span class="chip tag-grey">Stock 120</span></div>
+            <div class="ph-row"><span class="who"><b>Strip Light 5M</b><small>alert at 10</small></span><span class="chip tag-amber">Low · 8</span></div>
+            <div class="ph-row"><span class="who"><b>Street Light 24W</b><small>alert at 5</small></span><span class="chip tag-amber">Low · 4</span></div>
+            <div class="ph-row"><span class="who"><b>Profile 17mm</b><small>Main Godown</small></span><span class="chip tag-grey">Stock 160</span></div>
+            <div class="ph-row"><span class="who"><b>Panel Frame 2x2</b><small>reorder</small></span><span class="chip tag-red">Out of stock</span></div>
+          </div>
+          <div class="ph-tabs"><span>Parties</span><span class="on">Items</span><span>Reports</span><span>More</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phone-notes">
+      <div class="reveal"><b>Same books, everywhere</b><p>A bill made on the phone lands in the laptop's books like any other — the same rates, the same party balance.</p></div>
+      <div class="reveal"><b>No signal? Keep billing</b><p>Bills made with no Wi-Fi wait on the phone and go across the moment it reconnects. Nothing is typed twice.</p></div>
+      <div class="reveal"><b>Away from the shop</b><p>With Google Drive on, the phone still shows parties, balances and stock while the laptop is shut — and says how old the figures are.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= GST ======================= -->
+<section id="gst">
+  <div class="wrap">
+    <div class="gst reveal">
+      <div>
+        <span class="soon">GST billing · coming soon</span>
+        <h2>Ready for GST, one step at a time.</h2>
+        <p>The groundwork is already in the app. Switch GST on, and every party carries its GSTIN and state, and every item its HSN code and rate — filled one by one or from Excel. Tax invoices and returns come next, and they reach you as a free update.</p>
+        <p>Not registered for GST? Leave it off. Nothing about GST appears anywhere until you switch it on.</p>
+      </div>
+      <ul class="checks">
+        <li class="done"><div>GST switch, with the date it starts from<small>In the app today</small></div></li>
+        <li class="done"><div>GSTIN and state on parties, checked as you type<small>In the app today</small></div></li>
+        <li class="done"><div>HSN code and GST rate on items, and in the Excel sheets<small>In the app today</small></div></li>
+        <li><div>Tax invoice with CGST, SGST and IGST<small>Coming soon</small></div></li>
+        <li><div>GSTR-1, GSTR-3B and the HSN summary, ready to file<small>Coming soon</small></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SAFETY ======================= -->
+<section id="safety" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Your data, your rules</span>
+      <h2>Locked like a cash box. Backed up like one too.</h2>
+      <p>Your books never leave your computer unless you send them somewhere — and when they do, they go sealed.</p>
+    </div>
+    <div class="safety">
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>An encrypted database</h3>
+        <p>The file on your disk is sealed. Copied to another computer, it opens for nobody. Add a passphrase, and the app locks itself when the counter is left alone.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div>
+        <h3>Backups that happen by themselves</h3>
+        <p>Every day, to a pen drive and to your own Google Drive, sealed with your passphrase. Plug in the pen drive and it copies on its own. A red line says so the day it does not.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+        <h3>Staff see what you allow</h3>
+        <p>Each person signs in with their own PIN. Staff never see cost, profit or stock value — the figures are not even sent to their screen.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Your PIN on every reversal</h3>
+        <p>Deleting a bill, cancelling one or reversing a payment asks for a reason and the owner's PIN — at the counter, where it happens.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+        <h3>An audit log nobody can edit</h3>
+        <p>Every edit, delete, restore and price change: who, when, what it was and what it became. The log itself cannot be changed or deleted from the app.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+        <h3>Close a month, keep it closed</h3>
+        <p>Lock the books up to a date, and nothing dated inside it can be written, edited or deleted — by anyone — until you open it again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PRICING ======================= -->
+<section class="pricing-wrap" id="pricing">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Pricing</span>
+      <h2>One price. Every feature. No per-bill charges.</h2>
+      <p>Try the full app free for 15 days on your own computer, with your own items and parties. Keep going with a yearly licence.</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Free trial</h3>
+        <div class="price">₹0 <small>for 15 days</small></div>
+        <p class="per">The whole app, nothing held back.</p>
+        <ul>
+          <li>Billing, stock, parties, reports</li>
+          <li>Phone app and WhatsApp bills</li>
+          <li>Your data stays yours after the trial</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://github.com/ganeshjalor-ux/business-suite-site/releases/latest/download/Business-Suite-setup.exe">Download free</a>
+      </div>
+      <div class="plan reveal">
+        <h3>1 year</h3>
+        <div class="price">₹4,000 <small>/ year</small></div>
+        <p class="per">For one shop computer.</p>
+        <ul>
+          <li>Every feature, the phone app included</li>
+          <li>Every update in the year</li>
+          <li>GST billing when it arrives</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://wa.me/919030693035?text=Business%20Suite%3A%20I%20want%20the%201-year%20licence%20(%E2%82%B94%2C000)">Buy on WhatsApp</a>
+      </div>
+      <div class="plan best reveal">
+        <span class="badge">Save ₹5,000</span>
+        <h3>3 years</h3>
+        <div class="price">₹7,000 <small>/ 3 years</small></div>
+        <p class="per">Works out to ₹2,333 a year.</p>
+        <ul>
+          <li>Everything in the yearly licence</li>
+          <li>Three years of updates</li>
+          <li>GST billing when it arrives</li>
+        </ul>
+        <a class="btn btn-amber" href="https://wa.me/919030693035?text=Business%20Suite%3A%20I%20want%20the%203-year%20licence%20(%E2%82%B97%2C000)">Buy on WhatsApp</a>
+      </div>
+    </div>
+    <p class="promise reveal">If a licence runs out, <b>only new sale bills stop</b>. Your old bills, party balances, reports, backups and exports stay open — the books are yours.</p>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Questions</span>
+      <h2>Asked at every counter.</h2>
+    </div>
+    <div class="faq">
+      <details class="reveal"><summary>Do I need the internet?</summary><p>No. Billing, stock, parties and reports all work offline. The internet is used only if you choose Google Drive backup, WhatsApp, or the phone away from the shop.</p></details>
+      <details class="reveal"><summary>Where is my data kept?</summary><p>On your own computer, in an encrypted file. Nothing is kept on our servers. Backups go where you send them: a pen drive, a folder, or your own Google Drive.</p></details>
+      <details class="reveal"><summary>What computer do I need?</summary><p>A Windows computer. One licence covers one shop computer; the Android phone app comes with it.</p></details>
+      <details class="reveal"><summary>Can my staff use it?</summary><p>Yes. Each person gets their own sign-in and PIN, and you decide what they can do. Staff never see cost or profit.</p></details>
+      <details class="reveal"><summary>Can I bring in my items and parties from Excel?</summary><p>Yes. Download the template from Bulk Management, fill it, and see a preview of every row before anything is saved. Opening balances go straight into the books.</p></details>
+      <details class="reveal"><summary>What happens after the 15 days?</summary><p>Buy a licence and carry on with the same data. If you do not, only new sale bills stop. Everything you entered stays open to read, print and export.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CTA ======================= -->
+<section class="cta" id="start" style="padding-top:0">
+  <div class="wrap">
+    <h2>Start with fifteen days, free.</h2>
+    <p>Download it on your shop computer and start billing today. Want help setting it up, or a licence? Message us on WhatsApp.</p>
+    <div class="cta-actions">
+      <a class="btn btn-amber" href="https://github.com/ganeshjalor-ux/business-suite-site/releases/latest/download/Business-Suite-setup.exe">Download for Windows <span aria-hidden="true">↓</span></a>
+      <a class="btn btn-line" href="https://wa.me/919030693035?text=Business%20Suite%3A%20I%20want%20to%20know%20more">Message on WhatsApp</a>
+    </div>
+    <p class="dl-note">Windows 10 or 11, 64-bit · about 9 MB · 15 days free, every feature</p>
+    <div class="contact">WhatsApp <code id="wa">+91 90306 93035</code> <button type="button" class="copy" id="copy-wa">Copy</button></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Business Suite</span>
+    <span>Billing and accounts for one shop, on its own computer. <a href="https://ganeshjalor-ux.github.io/business-suite-site/privacy.html">Privacy policy</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- tour ---------- */
+  var TOUR = [
+    { id: "billing", title: "Billing", key: "Alt+S", src: "shots/02-sale-bill-keyboard.png",
+      text: "Type a bill line by line with Enter. Stock shows beside each item, and the party's outstanding and credit limit sit right above.",
+      cap: "Sale bill — Enter moves to the next field, Ctrl+A saves." },
+    { id: "whatsapp", title: "WhatsApp", key: "F10", src: "shots/05-whatsapp-send.png",
+      text: "The bill goes as a PDF to the party's saved number — this bill, or all their open bills, with or without a statement.",
+      cap: "Send on WhatsApp — the preview is the saved bill itself." },
+    { id: "payments", title: "Payments", key: "Ctrl+N", src: "shots/07-payment-in-oldest-first.png",
+      text: "Money in clears the oldest bills first, and the cash discount the party earned is worked out with the reason.",
+      cap: "Payment-In — oldest bill first, cash discount shown with why." },
+    { id: "parties", title: "Parties", key: "Alt+L", src: "shots/09-parties.png",
+      text: "Who owes you and whom you owe, in green and red, with a ledger account that prints like the books you know.",
+      cap: "Party Details — every balance from the ledger itself." },
+    { id: "stock", title: "Stock", key: "Alt+I", src: "shots/13-items-stock.png",
+      text: "Stock by item and godown with FIFO cost. Transport and loading on a purchase go into the item's real cost.",
+      cap: "Items — stock marks, alerts and value at cost (owner only)." },
+    { id: "hisab", title: "Raat ka Hisab", key: "Alt+H", src: "shots/17-raat-ka-hisab.png",
+      text: "Close the day: what should be in cash and bank, what you counted, and the reason for any difference.",
+      cap: "Raat ka Hisab — a ₹200 short, written down with its reason." },
+    { id: "schemes", title: "Schemes & targets", key: "", src: "shots/25-target-progress.png",
+      text: "Free items, cash discount slabs and period targets — and how far each customer is from the next slab.",
+      cap: "Target progress — one customer, and the slab ahead." },
+    { id: "reports", title: "Reports", key: "Alt+F2", src: "shots/27-report-example.png",
+      text: "Sales and purchase registers, profit, balance sheet, ageing and more — to Excel, print or WhatsApp.",
+      cap: "Sales Register — Excel, Print and Share on every report." }
+  ];
+  var tabs = document.getElementById("tabs");
+  var shot = document.getElementById("shot");
+  var cap = document.getElementById("cap");
+  var buttons = TOUR.map(function (t, i) {
+    var b = document.createElement("button");
+    b.className = "tab";
+    b.type = "button";
+    b.id = "tab-" + t.id;
+    b.setAttribute("role", "tab");
+    b.innerHTML = "<b>" + t.title + (t.key ? ' <span class="kbd">' + t.key + "</span>" : "") + "</b><span>" + t.text + "</span>";
+    b.addEventListener("click", function () { pick(i, true); });
+    b.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" || e.key === "ArrowRight") { e.preventDefault(); pick((i + 1) % TOUR.length, true, true); }
+      if (e.key === "ArrowUp" || e.key === "ArrowLeft") { e.preventDefault(); pick((i - 1 + TOUR.length) % TOUR.length, true, true); }
+    });
+    tabs.appendChild(b);
+    return b;
+  });
+  var current = -1, userPicked = false;
+  function pick(i, byUser, focus) {
+    if (byUser) userPicked = true;
+    if (i === current) return;
+    current = i;
+    buttons.forEach(function (b, j) { b.setAttribute("aria-selected", j === i ? "true" : "false"); b.tabIndex = j === i ? 0 : -1; });
+    if (focus) buttons[i].focus();
+    var t = TOUR[i];
+    shot.classList.add("fade");
+    setTimeout(function () {
+      shot.src = t.src;
+      shot.alt = t.cap;
+      cap.textContent = t.cap;
+    }, 180);
+    shot.onload = function () { shot.classList.remove("fade"); };
+  }
+  pick(0);
+  // Walk the tour slowly until somebody picks a part themselves.
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) {
+    setInterval(function () { if (!userPicked && !document.hidden) pick((current + 1) % TOUR.length); }, 6500);
+  }
+  TOUR.forEach(function (t) { var im = new Image(); im.src = t.src; });
+
+  /* Copy the WhatsApp number; where the clipboard is refused, select it. */
+  var copyBtn = document.getElementById("copy-wa");
+  copyBtn.addEventListener("click", function () {
+    var text = "+919030693035";
+    function selectIt() {
+      var r = document.createRange();
+      r.selectNodeContents(document.getElementById("wa"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      copyBtn.textContent = "Selected";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { copyBtn.textContent = "Copied"; }, selectIt);
+    } else {
+      selectIt();
+    }
+  });
+
+  /* Click a screen to see it full size; click or Esc to close. */
+  function closeZoom() { var z = document.querySelector(".zoom"); if (z) z.remove(); }
+  shot.addEventListener("click", function () {
+    userPicked = true;
+    var z = document.createElement("div");
+    z.className = "zoom";
+    z.setAttribute("role", "dialog");
+    z.setAttribute("aria-label", shot.alt);
+    z.innerHTML = '<img src="' + shot.src + '" alt="' + shot.alt.replace(/"/g, "&quot;") + '">';
+    z.addEventListener("click", closeZoom);
+    document.body.appendChild(z);
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeZoom(); });
+
+  /* ---------- marquee: two copies for a seamless loop ---------- */
+  var m = document.getElementById("marquee");
+  m.innerHTML += m.innerHTML;
+
+  /* ---------- reveal: visible at rest, lifted only if below the fold ---------- */
+  if (!reduce && "IntersectionObserver" in window) {
+    var els = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+    els.forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add("below");
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.remove("below"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+  }
+
+  /* ---------- the live bill ---------- */
+  if (reduce) return;
+  var lines = document.getElementById("lines");
+  var total = document.getElementById("total");
+  var count = document.getElementById("count");
+  var toast = document.getElementById("toast");
+  var kEnter = document.getElementById("k-enter");
+  var kSave = document.getElementById("k-save");
+  var ITEMS = [
+    ["LED Panel 12W", 30, 320],
+    ["Track Light 20W", 6, 1250],
+    ["Profile 17mm", 25, 210]
+  ];
+  function inr(n) {
+    var s = n.toFixed(2).split(".");
+    var x = s[0], last3 = x.slice(-3), rest = x.slice(0, -3);
+    if (rest) last3 = "," + last3;
+    return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + last3 + "." + s[1];
+  }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function flash(el) { el.classList.add("lit"); setTimeout(function () { el.classList.remove("lit"); }, 520); }
+  async function typeInto(cell, text) {
+    for (var i = 1; i <= text.length; i++) {
+      cell.innerHTML = text.slice(0, i) + '<span class="caret"></span>';
+      await sleep(55 + Math.random() * 55);
+    }
+    cell.textContent = text;
+  }
+  async function run() {
+    while (true) {
+      await sleep(2600);
+      toast.classList.add("hide");
+      lines.innerHTML = "";
+      var sum = 0;
+      total.textContent = "₹0.00";
+      count.textContent = "0 items";
+      for (var n = 0; n < ITEMS.length; n++) {
+        var it = ITEMS[n];
+        var tr = document.createElement("tr");
+        tr.className = "typing";
+        tr.innerHTML = "<td>" + (n + 1) + "</td><td></td><td></td><td></td><td></td><td></td>";
+        lines.appendChild(tr);
+        var c = tr.children;
+        await typeInto(c[1], it[0]); flash(kEnter); await sleep(220);
+        await typeInto(c[2], String(it[1])); flash(kEnter); await sleep(180);
+        await typeInto(c[3], it[2].toLocaleString("en-IN")); flash(kEnter); await sleep(160);
+        c[4].textContent = "0"; flash(kEnter); await sleep(160);
+        var amt = it[1] * it[2];
+        c[5].textContent = inr(amt);
+        tr.className = "";
+        var from = sum; sum += amt;
+        for (var s = 1; s <= 12; s++) { total.textContent = "₹" + inr(from + (amt * s) / 12); await sleep(22); }
+        count.textContent = (n + 1) + (n === 0 ? " item" : " items");
+        await sleep(300);
+      }
+      await sleep(500);
+      flash(kSave);
+      await sleep(380);
+      toast.classList.remove("hide");
+      await sleep(2800);
+    }
+  }
+  run();
+})();
+</script>
+
 </body>
 </html>
