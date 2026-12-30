@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Layout: "the counter at night" -- one navy hero band ruled like a ledger page, with a live
-   bill typing itself; everything after it is quiet white paper with the app's own screens. */
+/* Layout: "the counter at night" -- one navy hero band ruled like a ledger page, with a bill
+   being made on the app's own screen; everything after it is quiet white paper with the app's own screens. */
 :root {
   --bg: #f4f6fb;
   --surface: #ffffff;
@@ -164,12 +164,12 @@ p { margin: 0; }
     radial-gradient(1100px 520px at 78% 30%, rgba(242, 165, 22, .14), transparent 60%),
     linear-gradient(180deg, var(--navy-deep), var(--navy));
   overflow: hidden;
-  padding-block: clamp(3rem, 7vw, 6rem) clamp(3.5rem, 8vw, 7rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5rem);
 }
-.hero-grid { display: grid; grid-template-columns: 1.02fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(1.8rem, 3.4vw, 3rem); align-items: center; }
 .hero-copy { min-width: 0; padding-left: clamp(.5rem, 2vw, 1.5rem); }
 .hero h1 {
-  font-size: clamp(2.5rem, 5.6vw, 4.6rem);
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
   line-height: 1.02;
   font-weight: 800;
   margin-block: 1rem 1.3rem;
@@ -181,61 +181,12 @@ p { margin: 0; }
 .trust span { display: inline-flex; align-items: center; gap: .45rem; }
 .trust span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
 
-/* the live bill */
+/* the app at work, beside the words */
 .stage { position: relative; min-width: 0; }
-.window {
-  position: relative;
-  background: #ffffff;
-  color: #13203a;
-  border-radius: 14px;
-  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .65), 0 0 0 1px rgba(255, 255, 255, .08);
-  overflow: hidden;
-  transform: perspective(1400px) rotateY(-7deg) rotateX(3deg);
-  transition: transform .8s cubic-bezier(.2, .7, .2, 1);
-  font-family: var(--font-body);
-}
-.stage:hover .window { transform: perspective(1400px) rotateY(-2deg) rotateX(1deg); }
-.win-bar { display: flex; align-items: center; gap: .6rem; background: #14305c; color: #fff; padding: .55rem .8rem; font-size: .78rem; }
-.win-tag { background: #fff; color: #14305c; font-weight: 700; padding: .15rem .55rem; border-radius: 4px; letter-spacing: .04em; }
-.win-no { font-family: var(--font-mono); opacity: .85; }
-.win-date { margin-left: auto; opacity: .8; }
-.win-party { display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; font-size: .8rem; border-bottom: 1px solid #e4e9f2; }
-.win-party b { background: #fdf1cf; border: 1px solid #ecd28b; padding: .2rem .55rem; border-radius: 4px; font-weight: 600; min-width: 9.5rem; }
-.win-party small { color: #6b7488; }
-.bill { width: 100%; border-collapse: collapse; font-size: .78rem; font-variant-numeric: tabular-nums; }
-.bill th { background: #102a52; color: #dfe7f5; font-weight: 600; font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; padding: .45rem .55rem; text-align: right; }
-.bill th:nth-child(1), .bill th:nth-child(2) { text-align: left; }
-.bill td { padding: .48rem .55rem; border-bottom: 1px solid #edf0f6; text-align: right; white-space: nowrap; }
-.bill td:nth-child(1) { color: #8a93a6; text-align: left; width: 1.4rem; }
-.bill td:nth-child(2) { text-align: left; width: 100%; }
-.bill tr.typing td { background: #fff6dd; }
-.bill tr.typing td:nth-child(2) { box-shadow: inset 0 0 0 1.5px #d39a12; }
-.caret { display: inline-block; width: 1.5px; height: 1em; background: #13203a; vertical-align: -2px; margin-left: 1px; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.win-foot { display: flex; align-items: baseline; gap: 1rem; padding: .7rem .8rem; border-top: 2px solid #14305c; font-size: .8rem; }
-.win-foot .label { font-weight: 700; letter-spacing: .04em; }
-.win-total { margin-left: auto; font: 700 1.15rem var(--font-mono); }
-.win-keys { display: flex; flex-wrap: wrap; gap: .4rem .9rem; padding: .55rem .8rem; background: #f1f4f9; font-size: .7rem; color: #5a6478; }
-.win-keys .kbd { font-size: .64rem; }
-.win-keys .lit { color: #13203a; font-weight: 600; }
-.win-keys .lit .kbd { background: #f2a516; border-color: #c88608; box-shadow: 0 2px 0 #9b6704; color: #1b1305; }
+.stage .monitor-lid { box-shadow: 0 0 0 1px #3c3c42, 0 30px 70px -24px rgba(0, 0, 0, .8); }
+.stage .monitor::before { background: linear-gradient(#1a1a1e, #50505a); }
+.stage .monitor::after { background: linear-gradient(#85858f, #45454c); }
 
-.toast {
-  position: absolute;
-  right: -6px; bottom: -26px;
-  display: flex; align-items: center; gap: .7rem;
-  background: #ffffff; color: #13203a;
-  border-radius: 14px;
-  padding: .75rem 1rem;
-  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .55);
-  font-size: .85rem;
-  transition: transform .5s cubic-bezier(.2, .8, .2, 1.2), opacity .4s ease;
-}
-.toast i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #25d366; color: #fff; font-style: normal; font-weight: 800; }
-.toast small { display: block; color: #6b7488; font-size: .74rem; }
-.toast.hide { transform: translateY(14px) scale(.96); opacity: 0; }
-
-/* ---------- key marquee ---------- */
 .keys-strip { background: var(--navy-deep); border-block: 1px solid rgba(255, 255, 255, .06); overflow: hidden; }
 .marquee { display: flex; gap: 2.6rem; padding-block: 1.05rem; width: max-content; animation: slide 46s linear infinite; }
 .marquee span { display: inline-flex; align-items: center; gap: .6rem; color: var(--navy-muted); font-size: .92rem; white-space: nowrap; }
@@ -394,26 +345,76 @@ html { scroll-padding-top: 64px; }
 .phone-notes b { display: block; font: 700 1.05rem var(--font-display); margin-bottom: .3rem; }
 .phone-notes p { color: var(--muted); font-size: .95rem; }
 
+/* A feature shown at work: the app's own screen running, and the steps beside it keeping time */
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr); gap: clamp(1.4rem, 2.4vw, 2rem); align-items: start; }
+.demo + .demo, .checks + .demo { margin-top: clamp(3.6rem, 8vw, 6.5rem); }
+.demo + .safety { margin-top: clamp(3rem, 6vw, 5rem); }
+.demo + .checks { margin-top: 2.4rem; }
+.demo.flip { grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); }
+.demo.flip .monitor { order: -1; }
+.demo h2, .demo h3 { font-size: clamp(1.7rem, 2.5vw, 2.1rem); line-height: 1.08; font-weight: 800; margin-top: .8rem; }
+.demo-copy > p { color: var(--muted); margin-top: .8rem; }
+.steps { list-style: none; margin: 1.3rem 0 0; padding: 0; display: grid; gap: .25rem; }
+.steps button { width: 100%; text-align: left; font: inherit; color: var(--muted); background: none; border: 0; border-radius: 12px; padding: .6rem .8rem; cursor: pointer; position: relative; overflow: hidden; }
+.steps b { display: block; font-weight: 600; }
+.steps small { display: none; font-size: .92rem; line-height: 1.45; }
+.steps button[aria-current="step"] { background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
+.steps button[aria-current="step"] small { display: block; color: var(--muted); }
+.steps button::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; transform: scaleX(var(--done, 0)); transform-origin: 0 0; background: var(--amber); }
+.monitor { position: relative; padding-bottom: max(9%, 56px); }
+.monitor::before { content: ""; position: absolute; left: 42%; right: 42%; bottom: 1.6%; height: 16%; background: linear-gradient(#0c0c0e, #34343a); }
+.monitor::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 0; height: 1.8%; min-height: 6px; border-radius: 8px 8px 3px 3px; background: linear-gradient(#5a5a62, #2a2a2f); }
+.monitor-lid { position: relative; z-index: 1; padding: 1.4%; background: #121215; border-radius: 16px; box-shadow: 0 0 0 1px #3c3c42, 0 30px 60px -24px rgba(14, 26, 46, .5); }
+.monitor video { display: block; width: 100%; aspect-ratio: 1320 / 828; border-radius: 6px; background: #fff; object-fit: cover; }
+.play { box-shadow: 0 0 0 1px rgba(255, 255, 255, .25); position: absolute; right: 0; bottom: 0; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(18, 18, 21, .78); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.play svg { width: 18px; height: 18px; fill: currentColor; }
+.play .go, .paused .play .stop { display: none; }
+.paused .play .go { display: block; }
+/* A phone's own full screen: turned on its side the app's words can be read. Only where the browser can. */
+.play.big { display: none; right: 54px; }
+
+/* Two computers at once */
+.demo.pair { row-gap: .7rem; grid-template-columns: minmax(0, 1fr); width: min(1320px, 100vw - 3rem); margin-inline: calc((100% - min(1320px, 100vw - 3rem)) / 2); }
+.pair .demo-copy { display: contents; }
+.pair .demo-head h2 { margin-top: .3rem; }
+.pair .monitor { padding: 8.4rem 0 clamp(46px, 5vw, 70px); }
+.pair .monitor::before, .pair .monitor::after { display: none; }
+.pair .monitor video { position: relative; z-index: 1; aspect-ratio: 1980 / 600; border-radius: 0; background: none; -webkit-mask: linear-gradient(#000 0 0) 0 0 / 48.485% 100% no-repeat, linear-gradient(#000 0 0) 100% 0 / 48.485% 100% no-repeat; mask: linear-gradient(#000 0 0) 0 0 / 48.485% 100% no-repeat, linear-gradient(#000 0 0) 100% 0 / 48.485% 100% no-repeat; }
+.desk { position: absolute; left: 0; width: 48.485%; top: 8.4rem; bottom: clamp(46px, 5vw, 70px); border-radius: 4px; background: #121215; box-shadow: 0 0 0 8px #121215, 0 0 0 9px #3c3c42, 0 30px 60px -20px rgba(14, 26, 46, .5); }
+.desk.second { left: auto; right: 0; }
+.desk b { position: absolute; left: 0; bottom: calc(100% + 16px); font-weight: 600; font-size: .95rem; }
+.desk.second b { left: auto; right: 0; }
+.desk::before { content: ""; position: absolute; z-index: -1; left: 43%; right: 43%; top: 100%; height: clamp(36px, 4vw, 58px); background: linear-gradient(#0c0c0e, #34343a); }
+.desk::after { content: ""; position: absolute; left: 33%; right: 33%; top: calc(100% + clamp(34px, 3.9vw, 56px)); height: 7px; border-radius: 8px 8px 3px 3px; background: linear-gradient(#5a5a62, #2a2a2f); }
+.pair .steps { grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0; min-height: 8.6rem; align-items: start; order: 3; }
+.link { position: absolute; z-index: 2; left: 0; right: 0; top: 1.5rem; height: calc(6.9rem - 8px); pointer-events: none; }
+.arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: color-mix(in srgb, var(--muted) 45%, transparent); stroke-width: 3; }
+.drop { display: none; }
+.arc path { vector-effect: non-scaling-stroke; }
+.arc .flow { stroke: var(--amber); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 14; opacity: 0; transition: opacity .4s ease; animation: flow 1.1s linear infinite; }
+.live .arc .flow { opacity: 1; }
+.paused .arc .flow { animation-play-state: paused; }
+.live .drop path { stroke: var(--amber); }
+@media (prefers-reduced-motion: reduce) { .arc .flow { animation: none; } }
+@keyframes flow { to { stroke-dashoffset: -32; } }
+.logo { position: absolute; left: 50%; top: 15%; width: 54px; height: 54px; translate: -50% -50%; border-radius: 13px; box-shadow: 0 0 0 5px var(--bg), 0 12px 24px -8px rgba(14, 26, 46, .5); }
+.sealed { position: absolute; left: 50%; top: calc(15% + 38px); translate: -50% 0; display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; font-weight: 600; font-size: .92rem; color: var(--green); }
+.sealed svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.trust-why { order: 4; border-top: 1px solid var(--line); padding-top: 1.4rem; }
+.demo .trust-why h3 { font-size: 1.25rem; margin: 0; }
+.trust-why ul { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.4rem; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.trust-why b { display: block; color: var(--ink); margin-bottom: .2rem; }
+.trust-why p { color: var(--muted); font-size: .92rem; margin-top: 1.1rem; }
+
 /* GST */
-.gst {
-  display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem);
-  background: var(--surface); border: 1px solid var(--line); border-radius: 24px;
-  padding: clamp(1.6rem, 4vw, 3rem); box-shadow: var(--shadow);
-}
-.gst > div { min-width: 0; }
-.soon { display: inline-flex; align-items: center; gap: .45rem; font: 700 .76rem var(--font-body); letter-spacing: .1em; text-transform: uppercase; color: var(--amber); background: var(--amber-soft); padding: .4rem .7rem; border-radius: 999px; }
-.soon::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--amber); animation: pulse 1.8s ease-in-out infinite; }
-@keyframes pulse { 50% { transform: scale(1.6); opacity: .4; } }
-.gst h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.08; font-weight: 800; margin-top: 1rem; }
-.gst p { color: var(--muted); margin-top: .9rem; }
-.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .7rem; }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; }
 .checks li { display: flex; gap: .75rem; align-items: flex-start; padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 14px; }
 .checks li::before { content: ""; flex: none; margin-top: .45rem; width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--muted); }
 .checks li.done::before { background: var(--green); border-color: var(--green); }
 .checks small { display: block; color: var(--muted); font-size: .85rem; }
 
 /* safety */
-.safety { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+.safety { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; min-width: 0; transition: transform .3s ease, box-shadow .3s ease; }
 .card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
 .card h3 { font-size: 1.15rem; margin-bottom: .5rem; }
@@ -475,16 +476,46 @@ footer a { color: var(--muted); }
 .reveal.below { transform: translateY(26px); }
 
 @media (max-width: 960px) {
-  .hero-grid, .tour, .gst { grid-template-columns: 1fr; }
+  .hero-grid, .tour { grid-template-columns: 1fr; }
   .tabs { flex-direction: row; overflow-x: auto; padding-bottom: .3rem; scrollbar-width: none; }
   .tour { gap: 1rem; }
   .tab { flex: none; width: 230px; }
   .tab span { max-height: 9rem; }
-  .plans, .safety, .truths, .phone-notes { grid-template-columns: 1fr; }
+  .plans, .safety, .truths, .phone-notes, .checks { grid-template-columns: 1fr; }
   .plan.best { transform: none; }
   .faq { grid-template-columns: 1fr; }
-  .window { transform: none; }
   .phone:nth-child(2) { transform: none; }
+}
+@media (max-width: 860px) {
+  .demo, .demo.flip { grid-template-columns: minmax(0, 1fr); }
+  .monitor, .demo.flip .monitor { order: 2; width: min(640px, 100% + 1.5rem); margin-inline: calc((100% - min(640px, 100% + 1.5rem)) / 2); }
+  .monitor-lid { padding: 5px; border-radius: 9px; }
+  .monitor video { border-radius: 4px; }
+  /* On a phone only the step being shown is written, so the screen stays in sight. */
+  .demo-copy { display: contents; }
+  .demo-head { order: 1; }
+  .steps { order: 3; margin: 0; min-height: 6.6rem; }
+  .steps li:not(:has([aria-current])) { display: none; }
+  /* One above the other: there is no room beside. */
+  .play.big { display: grid; }
+  .demo.pair { width: auto; margin-inline: 0; }
+  .pair .steps { grid-template-columns: minmax(0, 1fr); min-height: 5.4rem; order: 2; }
+  .pair .monitor { order: 3; padding: 2.2rem 8px 46px; }
+  .pair .monitor video { aspect-ratio: 1080 / 1580; -webkit-mask: linear-gradient(#000 0 0) 0 0 / 100% 42.848% no-repeat, linear-gradient(#000 0 0) 0 100% / 100% 42.848% no-repeat; mask: linear-gradient(#000 0 0) 0 0 / 100% 42.848% no-repeat, linear-gradient(#000 0 0) 0 100% / 100% 42.848% no-repeat; }
+  .desk, .desk.second { left: 8px; right: 8px; width: auto; top: 2.2rem; bottom: auto; height: calc((100% - 2.2rem - 46px) * .42848); }
+  .desk.second { top: auto; bottom: 46px; }
+  .desk b { bottom: calc(100% + 11px); font-size: .86rem; }
+  .desk.second b { left: 0; right: auto; }
+  .desk::before { height: 26px; }
+  .desk::after { top: calc(100% + 24px); }
+  /* The line runs straight down from the one to the other, in the first one's stand's place. */
+  .desk:not(.second)::before, .desk:not(.second)::after { display: none; }
+  .link { --half: calc((100% - 2.2rem - 46px) * .42848); top: calc(2.2rem + var(--half) + 8px); bottom: calc(46px + var(--half) + 8px); height: auto; }
+  .arc { display: none; }
+  .drop { display: block; left: calc(50% - 20px); width: 40px; }
+  .logo { width: 34px; height: 34px; top: 50%; border-radius: 9px; box-shadow: 0 0 0 4px var(--bg); }
+  .sealed { left: calc(50% + 27px); top: 50%; translate: 0 -50%; font-size: .84rem; gap: .3rem; }
+  .trust-why ul { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
 }
 @media (max-width: 640px) {
   /* A phone reads at arm's length: everything a step smaller. */
@@ -505,7 +536,6 @@ footer a { color: var(--muted); }
   .card p, .truth p, .phone-notes p, details p { font-size: .9rem; }
   .tab b { font-size: .95rem; }
   .tab span { font-size: .84rem; }
-  .gst h2 { font-size: 1.55rem; }
   .price { font-size: 2.1rem; }
   .plan { padding: 1.5rem 1.3rem; }
   summary { font-size: .95rem; }
@@ -514,8 +544,6 @@ footer a { color: var(--muted); }
   .marquee span { font-size: .84rem; }
   .nav-links { display: none; }
   .nav .btn { margin-left: auto; }
-  .bill th:nth-child(4), .bill td:nth-child(4), .bill th:nth-child(5), .bill td:nth-child(5) { display: none; }
-  .toast { right: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -559,26 +587,13 @@ footer a { color: var(--muted); }
       </div>
     </div>
 
-    <div class="stage" aria-label="A sale bill being typed">
-      <div class="window">
-        <div class="win-bar"><span class="win-tag">SALE</span><span class="win-no">No. INV-0043</span><span class="win-date">Wednesday</span></div>
-        <div class="win-party">Party <b>XYZ Electricals</b> <small>Outstanding before this: ₹0.00</small></div>
-        <table class="bill">
-          <thead><tr><th>#</th><th>Item name</th><th>Qty</th><th>Rate</th><th>Disc %</th><th>Amount</th></tr></thead>
-          <tbody id="lines">
-            <tr><td>1</td><td>LED Panel 12W</td><td>30</td><td>320</td><td>0</td><td>9,600.00</td></tr>
-            <tr><td>2</td><td>Track Light 20W</td><td>6</td><td>1,250</td><td>0</td><td>7,500.00</td></tr>
-            <tr><td>3</td><td>Profile 17mm</td><td>25</td><td>210</td><td>0</td><td>5,250.00</td></tr>
-          </tbody>
-        </table>
-        <div class="win-foot"><span class="label">TOTAL</span><span id="count">3 items</span><span class="win-total" id="total">₹22,350.00</span></div>
-        <div class="win-keys">
-          <span id="k-enter"><span class="kbd">Enter</span> next field</span>
-          <span><span class="kbd">Alt+I</span> item</span>
-          <span id="k-save"><span class="kbd">F10</span> save + send</span>
+    <div class="stage" data-demo="bill" data-best="8.4">
+      <div class="monitor">
+        <div class="monitor-lid">
+          <video muted loop playsinline preload="none" aria-label="Business Suite: a sale bill is typed by keyboard, saved and sent on WhatsApp"></video>
         </div>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
       </div>
-      <div class="toast" id="toast"><i>✓</i><div><b>Bill sent on WhatsApp</b><small>INV-0043 · PDF to XYZ Electricals</small></div></div>
     </div>
   </div>
 </section>
@@ -625,12 +640,170 @@ footer a { color: var(--muted); }
   </div>
 </section>
 
-<!-- ======================= TOUR ======================= -->
+<!-- ======================= WHATSAPP ======================= -->
 <section id="tour" style="padding-top:0">
   <div class="wrap">
+    <div class="demo flip" data-demo="whatsapp" data-best="5.8">
+      <div class="demo-copy">
+        <div class="demo-head">
+          <span class="eyebrow">WhatsApp</span>
+          <h2>The bill reaches the party before the goods do.</h2>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-at="0"><b>Pick any bill</b><small>INV-0041, ABC Traders, ₹19,450.</small></button></li>
+          <li><button type="button" data-at="1.8"><b>See what will go</b><small>The bill as the party will get it, and their saved number.</small></button></li>
+          <li><button type="button" data-at="3.1"><b>One bill, or all that are open</b><small>ABC Traders has 5 open bills. All of them can go together.</small></button></li>
+          <li><button type="button" data-at="4.4"><b>Add a message or a statement</b><small>The bill alone, with a message, or with the party's statement.</small></button></li>
+          <li><button type="button" data-at="6.7"><b>Sent</b><small>From your own WhatsApp, once it is linked. The app tells you when it has gone.</small></button></li>
+        </ol>
+      </div>
+      <div class="monitor">
+        <div class="monitor-lid">
+          <video muted loop playsinline preload="none" aria-label="Business Suite: a bill is chosen, previewed and sent on WhatsApp"></video>
+        </div>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PAYMENT TO CREDIT NOTE ======================= -->
+<section id="money" style="padding-top:0">
+  <div class="wrap">
+    <div class="demo" data-demo="payment" data-best="13.5">
+      <div class="demo-copy">
+        <div class="demo-head">
+          <span class="eyebrow">Payment-In</span>
+          <h2>Take the payment. The Credit Note makes itself.</h2>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-at="0"><b>Bill due: ₹16,000</b><small>LMN Stores, INV-0044, unpaid for 13 days.</small></button></li>
+          <li><button type="button" data-at="2.5"><b>Payment received: ₹15,520</b><small>Pick the party and type the amount. What it owes is on the screen.</small></button></li>
+          <li><button type="button" data-at="5.9"><b>Discount worked out: ₹480</b><small>Paid within 20 days, so 3% by your own scheme. One click puts it in.</small></button></li>
+          <li><button type="button" data-at="8.05"><b>Balance ₹0</b><small>Save, and the bill is cleared.</small></button></li>
+          <li><button type="button" data-at="9.6"><b>Credit Note made: ₹466</b><small>The payment bonus of your scheme, made with the receipt.</small></button></li>
+          <li><button type="button" data-at="11.1"><b>In the customer's account</b><small>Bill paid, Credit Note added, balance ₹466 in their favour.</small></button></li>
+        </ol>
+      </div>
+      <div class="monitor">
+        <div class="monitor-lid">
+          <video muted loop playsinline preload="none" aria-label="Business Suite: a payment is received, the bill is cleared and a Credit Note is made"></video>
+        </div>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+    </div>
+    <div class="demo flip" data-demo="target" data-best="6.8">
+      <div class="demo-copy">
+        <div class="demo-head">
+          <span class="eyebrow">Schemes and targets</span>
+          <h2>The target is reached. The Credit Note is ready.</h2>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-at="0"><b>A target for the season</b><small>PQR Hardware, 1 July to 30 September.</small></button></li>
+          <li><button type="button" data-at="1"><b>Every bill moves the bar</b><small>Six bills, and the slab goes from 2% to 4%.</small></button></li>
+          <li><button type="button" data-at="5.6"><b>The period is over</b><small>₹2,14,600 bought. The 4% slab gives ₹8,584.</small></button></li>
+          <li><button type="button" data-at="7.2"><b>You say yes</b><small>The app shows the amount and why, and asks before it makes the note.</small></button></li>
+          <li><button type="button" data-at="8.25"><b>Credit Note made: ₹8,584</b><small>CN-0003, for PQR Hardware.</small></button></li>
+          <li><button type="button" data-at="9.6"><b>In the customer's account</b><small>Their balance goes from ₹46,350 to ₹37,766.</small></button></li>
+        </ol>
+      </div>
+      <div class="monitor">
+        <div class="monitor-lid">
+          <video muted loop playsinline preload="none" aria-label="Business Suite: a customer reaches a sales target and a Credit Note is made"></video>
+        </div>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= GST ======================= -->
+<section id="gst" style="padding-top:0">
+  <div class="wrap">
+    <div class="demo" data-demo="gst" data-best="6">
+      <div class="demo-copy">
+        <div class="demo-head">
+          <span class="eyebrow">GST billing</span>
+          <h2>GST bills and returns, from the same books.</h2>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-at="0"><b>Type the bill as usual</b><small>Party, item, quantity. Nothing extra to fill in.</small></button></li>
+          <li><button type="button" data-at="4.8"><b>The tax adds itself</b><small>₹17,100 of goods, CGST ₹1,539 and SGST ₹1,539.</small></button></li>
+          <li><button type="button" data-at="7"><b>Save</b><small>The bill total is ₹20,178.</small></button></li>
+          <li><button type="button" data-at="9"><b>Already in GSTR-1</b><small>With the party's GSTIN, place of supply and tax.</small></button></li>
+        </ol>
+      </div>
+      <div class="monitor">
+        <div class="monitor-lid">
+          <video muted loop playsinline preload="none" aria-label="Business Suite: a GST bill is made and appears in GSTR-1"></video>
+        </div>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+    </div>
+    <ul class="checks reveal">
+      <li class="done"><div>GSTIN and state on parties, checked as you type</div></li>
+      <li class="done"><div>HSN code and GST rate on items, one by one or from Excel</div></li>
+      <li class="done"><div>Tax invoice with CGST, SGST and IGST</div></li>
+      <li class="done"><div>GSTR-1, GSTR-3B and the HSN summary, from your own bills</div></li>
+      <li class="done"><div>GSTR-2B matched against your purchases</div></li>
+      <li class="done"><div>Not registered? Leave GST off, and nothing about it appears</div></li>
+    </ul>
+    <div class="demo flip" data-demo="import" data-best="3.2">
+      <div class="demo-copy">
+        <div class="demo-head">
+          <span class="eyebrow">Coming from Vyapar or Tally</span>
+          <h2>Bring your old books with you.</h2>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-at="0"><b>Choose Import Data</b><small>A Vyapar backup, or the files exported from Tally.</small></button></li>
+          <li><button type="button" data-at="2.3"><b>See what the file holds</b><small>86 parties, 240 items, 412 sales, before anything is made.</small></button></li>
+          <li><button type="button" data-at="4.3"><b>See what will not come</b><small>Here, 4 estimates. It is said first, not found out later.</small></button></li>
+          <li><button type="button" data-at="7"><b>Imported and matched</b><small>476 bills and 370 payments, checked against the file.</small></button></li>
+          <li><button type="button" data-at="9.2"><b>Your company, ready</b><small>It opens as its own company, with its own books.</small></button></li>
+        </ol>
+      </div>
+      <div class="monitor">
+        <div class="monitor-lid">
+          <video muted loop playsinline preload="none" aria-label="Business Suite: a Vyapar backup is imported as a new company"></video>
+        </div>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DAY'S CASH ======================= -->
+<section id="hisab" style="padding-top:0">
+  <div class="wrap">
+    <div class="demo" data-demo="hisab" data-best="5">
+      <div class="demo-copy">
+        <div class="demo-head">
+          <span class="eyebrow">Raat ka Hisab</span>
+          <h2>Close the day knowing every rupee.</h2>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-at="0"><b>What should be in the cash box</b><small>Yesterday's cash, today's in and out: ₹46,620.</small></button></li>
+          <li><button type="button" data-at="2.2"><b>What you counted</b><small>₹46,420. The app shows ₹200 short.</small></button></li>
+          <li><button type="button" data-at="3.9"><b>The reason, written down</b><small>“Expense not entered”, kept with the day.</small></button></li>
+          <li><button type="button" data-at="6.3"><b>Closed with the owner's PIN</b><small>The day is closed, and the figures stay with it.</small></button></li>
+        </ol>
+      </div>
+      <div class="monitor">
+        <div class="monitor-lid">
+          <video muted loop playsinline preload="none" aria-label="Business Suite: cash is counted, a difference is explained and the day is closed"></video>
+        </div>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TOUR ======================= -->
+<section id="more" style="padding-top:0">
+  <div class="wrap">
     <div class="head">
-      <span class="eyebrow">Inside the app</span>
-      <h2>Every part of the day, already built.</h2>
+      <span class="eyebrow">Parties, stock, reports</span>
+      <h2>And the rest of the shop.</h2>
       <p>Real screens from Business Suite, with demo figures. Pick a part to look at it, and click the screen to see it full size.</p>
     </div>
   </div>
@@ -647,13 +820,173 @@ footer a { color: var(--muted); }
           <div class="tabs" role="tablist" aria-label="Parts of the app" id="tabs"></div>
           <div class="screen">
             <div class="frame">
-              <div class="frame-bar"><i></i><i></i><i></i><span class="step" id="step"><b id="step-now">1</b> / 8</span></div>
-              <img id="shot" src="shots/02-sale-bill-keyboard.png" alt="A sale bill typed by keyboard" width="1366" height="768">
+              <div class="frame-bar"><i></i><i></i><i></i><span class="step" id="step"><b id="step-now">1</b> / 3</span></div>
+              <img id="shot" src="shots/09-parties.png" alt="Party Details" width="1366" height="768">
               <div class="meter"><i id="meter"></i></div>
             </div>
             <p class="caption" id="cap"></p>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= COMPUTERS AND COMPANIES ======================= -->
+<section id="computers" style="padding-top:0">
+  <div class="wrap">
+    <div class="demo pair" data-demo="two" data-best="20" data-live="11.6">
+      <div class="demo-copy">
+        <div class="demo-head">
+          <span class="eyebrow">Two computers</span>
+          <h2>Two computers, one set of books.</h2>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-at="0"><b>Copy the code</b><small>On the main computer: Settings, Phones, Copy Connection Code.</small></button></li>
+          <li><button type="button" data-at="2.3"><b>Paste it on the second</b><small>Choose Connect to Main Laptop and paste.</small></button></li>
+          <li><button type="button" data-at="6.1"><b>The second one asks</b><small>Enter your PIN. It does not open until the main computer says yes.</small></button></li>
+          <li><button type="button" data-at="9"><b>Approve</b><small>One press on the main computer. You can take it back any time.</small></button></li>
+          <li><button type="button" data-at="12.7"><b>Bill from the second</b><small>LMN Stores, 50 LED panels, ₹16,000. The same items, the same stock.</small></button></li>
+          <li><button type="button" data-at="18.3"><b>The main one has it</b><small>Open the list: INV-0044 is there, and the stock is 190, not 240.</small></button></li>
+        </ol>
+      </div>
+      <!-- One film with both screens in it, the gap between them cut out: they can never run apart. -->
+      <div class="monitor">
+        <!-- The app joins the two: grey until the main computer approves, then running. -->
+        <div class="link">
+          <svg class="arc" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M242.4 100C242.4 34 350 15 500 15S757.6 34 757.6 100"/><path class="flow" d="M242.4 100C242.4 34 350 15 500 15S757.6 34 757.6 100"/></svg>
+          <svg class="arc drop" viewBox="0 0 40 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0L20 100"/><path class="flow" d="M20 0L20 100"/></svg>
+          <svg class="logo" viewBox="0 0 64 64" aria-label="Business Suite"><rect width="64" height="64" rx="14" fill="#14375a"/><rect x="12" y="10" width="40" height="44" rx="5" fill="#fff"/><path d="M12 22v-7a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v7z" fill="#e9b44c"/><path d="M18 31h11M35 31h11M18 40h11M35 40h11" stroke="#a9bfd0" stroke-width="4" stroke-linecap="round"/><path d="M19 51h9" stroke="#14375a" stroke-width="5" stroke-linecap="round"/><path d="M34 51h11" stroke="#e9b44c" stroke-width="5" stroke-linecap="round"/></svg>
+          <span class="sealed"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Data encrypted</span>
+        </div>
+        <div class="desk"><b>Main computer</b></div>
+        <div class="desk second"><b>Second computer</b></div>
+        <video muted loop playsinline preload="none" aria-label="Business Suite: a second computer connects with a code, the main computer approves it, and a bill made on the second appears on the main one"></video>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+      <div class="trust-why">
+        <h3>Why you can trust it</h3>
+        <ul>
+          <li><b>Locked on the way</b>Everything between the two is encrypted. Someone else on your Wi-Fi cannot read it.</li>
+          <li><b>Only your main computer</b>The code carries its own seal. The second one talks to that computer and refuses any other.</li>
+          <li><b>No server of ours</b>Your bills go from one of your computers to the other. They never come to us.</li>
+          <li><b>No copy left behind</b>These books stay on the main computer. Remove the second one there, and it is locked out.</li>
+        </ul>
+        <p>Works while the main computer is on.</p>
+      </div>
+    </div>
+    <div class="demo" data-demo="switch" data-best="3">
+      <div class="demo-copy">
+        <div class="demo-head">
+          <span class="eyebrow">More than one company</span>
+          <h2>Two businesses? Press F3.</h2>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-at="0"><b>SHREE ELECTRICALS is open</b><small>Customers owe ₹1,22,525.</small></button></li>
+          <li><button type="button" data-at="1.6"><b>F3 shows your companies</b><small>Pick one and press Enter.</small></button></li>
+          <li><button type="button" data-at="4"><b>GUPTA TRADERS is open</b><small>Its own parties, stock, bills and backups. Nothing is mixed.</small></button></li>
+        </ol>
+      </div>
+      <div class="monitor">
+        <div class="monitor-lid">
+          <video muted loop playsinline preload="none" aria-label="Business Suite: one company is closed and another is opened with F3"></video>
+        </div>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SAFETY ======================= -->
+<section id="safety" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Your data, your rules</span>
+      <h2>Locked like a cash box. Backed up like one too.</h2>
+      <p>Your books never leave your computer unless you send them somewhere — and when they do, they go sealed.</p>
+    </div>
+    <div class="demo" data-demo="pin" data-best="5">
+      <div class="demo-copy">
+        <div class="demo-head">
+          <span class="eyebrow">Owner PIN</span>
+          <h3>Nobody deletes a bill without your PIN.</h3>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-at="0"><b>Someone presses Delete</b><small>On a bill of ₹22,350.</small></button></li>
+          <li><button type="button" data-at="1.5"><b>A reason and the owner's PIN</b><small>Both are asked for, at the counter, where it happens.</small></button></li>
+          <li><button type="button" data-at="4.4"><b>Wrong PIN</b><small>The bill is not deleted.</small></button></li>
+          <li><button type="button" data-at="6"><b>The bill is still there</b><small>Nothing changed.</small></button></li>
+        </ol>
+      </div>
+      <div class="monitor">
+        <div class="monitor-lid">
+          <video muted loop playsinline preload="none" aria-label="Business Suite: deleting a bill is stopped by a wrong owner PIN"></video>
+        </div>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+    </div>
+    <div class="demo flip" data-demo="backup" data-best="11.5">
+      <div class="demo-copy">
+        <div class="demo-head">
+          <span class="eyebrow">Backup</span>
+          <h3>A locked copy, in two places.</h3>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-at="0"><b>Set a backup password</b><small>Without it, a copy opens for nobody.</small></button></li>
+          <li><button type="button" data-at="3.6"><b>Write down the recovery code</b><small>For the day the password is forgotten.</small></button></li>
+          <li><button type="button" data-at="5.3"><b>Add a pen drive</b><small>Copies go to it, sealed.</small></button></li>
+          <li><button type="button" data-at="6.7"><b>Add your own Google Drive</b><small>The app sees only its own files there.</small></button></li>
+          <li><button type="button" data-at="8.9"><b>Back up</b><small>Both copies are checked, and marked Verified. A backup also runs when the app closes.</small></button></li>
+        </ol>
+      </div>
+      <div class="monitor">
+        <div class="monitor-lid">
+          <video muted loop playsinline preload="none" aria-label="Business Suite: a backup password is set and verified copies go to a pen drive and Google Drive"></video>
+        </div>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+    </div>
+    <div class="demo" data-demo="restore" data-best="9">
+      <div class="demo-copy">
+        <div class="demo-head">
+          <span class="eyebrow">Restore</span>
+          <h3>New computer, same books.</h3>
+        </div>
+        <ol class="steps">
+          <li><button type="button" data-at="0"><b>Old computer gone?</b><small>Install the app on another and choose Restore Backup.</small></button></li>
+          <li><button type="button" data-at="1.5"><b>Forgot the backup password?</b><small>It does not open with a wrong one.</small></button></li>
+          <li><button type="button" data-at="4.8"><b>Use your Recovery Paper</b><small>Type its 12 words.</small></button></li>
+          <li><button type="button" data-at="8.3"><b>See that it is the right one</b><small>Company, last bill and number of bills, before you restore.</small></button></li>
+          <li><button type="button" data-at="12"><b>Every bill is back</b><small>Up to the last one in the backup.</small></button></li>
+        </ol>
+      </div>
+      <div class="monitor">
+        <div class="monitor-lid">
+          <video muted loop playsinline preload="none" aria-label="Business Suite: a backup is restored on a new computer with the 12 recovery words"></video>
+        </div>
+        <button type="button" class="play" aria-label="Pause"><svg class="stop" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="go" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button>
+      </div>
+    </div>
+    <div class="safety">
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>An encrypted database</h3>
+        <p>The file on your disk is sealed. Copied to another computer, it opens for nobody. Add a passphrase, and the app locks itself when the counter is left alone.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+        <h3>Staff see what you allow</h3>
+        <p>Each person signs in with their own PIN. Staff never see cost, profit or stock value — the figures are not even sent to their screen.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
+        <h3>An audit log nobody can edit</h3>
+        <p>Every edit, delete, restore and price change: who, when, what it was and what it became. The log itself cannot be changed or deleted from the app.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
+        <h3>Close a month, keep it closed</h3>
+        <p>Lock the books up to a date, and nothing dated inside it can be written, edited or deleted — by anyone — until you open it again.</p>
       </div>
     </div>
   </div>
@@ -738,86 +1071,6 @@ footer a { color: var(--muted); }
       <div class="reveal"><b>Same books, everywhere</b><p>A bill made on the phone lands in the laptop's books like any other — the same rates, the same party balance.</p></div>
       <div class="reveal"><b>No signal? Keep billing</b><p>Bills made with no Wi-Fi wait on the phone and go across the moment it reconnects. Nothing is typed twice.</p></div>
       <div class="reveal"><b>Away from the shop</b><p>With Google Drive on, the phone still shows parties, balances and stock while the laptop is shut — and says how old the figures are.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= GST ======================= -->
-<section id="gst">
-  <div class="wrap">
-    <div class="gst reveal">
-      <div>
-        <span class="soon">GST billing · in the app</span>
-        <h2>GST bills and returns, from the same books.</h2>
-        <p>Switch GST on, and every party carries its GSTIN and state, and every item its HSN code and rate — filled one by one or from Excel. The bill works out the tax, and the returns are added up from the bills.</p>
-        <p>Not registered for GST? Leave it off. Nothing about GST appears anywhere until you switch it on.</p>
-      </div>
-      <ul class="checks">
-        <li class="done"><div>GST switch, with the date it starts from</div></li>
-        <li class="done"><div>GSTIN and state on parties, checked as you type</div></li>
-        <li class="done"><div>HSN code and GST rate on items, and in the Excel sheets</div></li>
-        <li class="done"><div>Tax invoice with CGST, SGST and IGST</div></li>
-        <li class="done"><div>GSTR-1, GSTR-3B and the HSN summary, from your own bills</div></li>
-        <li class="done"><div>GSTR-2B matched against your purchases</div></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= SAFETY ======================= -->
-<section id="safety" style="padding-top:0">
-  <div class="wrap">
-    <div class="head">
-      <span class="eyebrow">Your data, your rules</span>
-      <h2>Locked like a cash box. Backed up like one too.</h2>
-      <p>Your books never leave your computer unless you send them somewhere — and when they do, they go sealed.</p>
-    </div>
-    <div class="safety">
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-        <h3>An encrypted database</h3>
-        <p>The file on your disk is sealed. Copied to another computer, it opens for nobody. Add a passphrase, and the app locks itself when the counter is left alone.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></div>
-        <h3>Backups that happen by themselves</h3>
-        <p>Every day, to a pen drive and to your own Google Drive, sealed with your backup password. Plug in the pen drive and it copies on its own. A red line says so the day it does not.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
-        <h3>Staff see what you allow</h3>
-        <p>Each person signs in with their own PIN. Staff never see cost, profit or stock value — the figures are not even sent to their screen.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-        <h3>Your PIN on every reversal</h3>
-        <p>Deleting a bill, cancelling one or reversing a payment asks for a reason and the owner's PIN — at the counter, where it happens.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></div>
-        <h3>An audit log nobody can edit</h3>
-        <p>Every edit, delete, restore and price change: who, when, what it was and what it became. The log itself cannot be changed or deleted from the app.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div>
-        <h3>Close a month, keep it closed</h3>
-        <p>Lock the books up to a date, and nothing dated inside it can be written, edited or deleted — by anyone — until you open it again.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.5 5.8"/><path d="M4 20v-5h5"/></svg></div>
-        <h3>New computer, same books</h3>
-        <p>Old computer gone? Install the app on another, pick your backup and restore it. Forgot the backup password? The 12 words on your Recovery Paper open it.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21V9l6-4v16"/><path d="M9 21V7h12v14z"/><path d="M13 11h4M13 15h4"/></svg></div>
-        <h3>More than one company</h3>
-        <p>Keep each business in its own books, with its own parties, stock and backups. Press F3 to go from one to the other.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="13" height="9" rx="1.5"/><rect x="11" y="11" width="11" height="8" rx="1.5"/><path d="M6 17h3"/></svg></div>
-        <h3>Two computers, one set of books</h3>
-        <p>Connect a second computer to the main one with a code. A bill made on either is in the same books, while the main one is on.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -916,27 +1169,12 @@ footer a { color: var(--muted); }
 
   /* ---------- tour ---------- */
   var TOUR = [
-    { id: "billing", title: "Billing", key: "Alt+S", src: "shots/02-sale-bill-keyboard.png",
-      text: "Type a bill line by line with Enter. Stock shows beside each item, and the party's outstanding and credit limit sit right above.",
-      cap: "Sale bill — Enter moves to the next field, Ctrl+A saves." },
-    { id: "whatsapp", title: "WhatsApp", key: "F10", src: "shots/05-whatsapp-send.png",
-      text: "The bill goes as a PDF to the party's saved number — this bill, or all their open bills, with or without a statement.",
-      cap: "Send on WhatsApp — the preview is the saved bill itself." },
-    { id: "payments", title: "Payments", key: "Ctrl+N", src: "shots/07-payment-in-oldest-first.png",
-      text: "Money in clears the oldest bills first, and the cash discount the party earned is worked out with the reason.",
-      cap: "Payment-In — oldest bill first, cash discount shown with why." },
     { id: "parties", title: "Parties", key: "Alt+L", src: "shots/09-parties.png",
       text: "Who owes you and whom you owe, in green and red, with a ledger account that prints like the books you know.",
       cap: "Party Details — every balance from the ledger itself." },
     { id: "stock", title: "Stock", key: "Alt+I", src: "shots/13-items-stock.png",
       text: "Stock by item and godown with FIFO cost. Transport and loading on a purchase go into the item's real cost.",
       cap: "Items — stock marks, alerts and value at cost (owner only)." },
-    { id: "hisab", title: "Raat ka Hisab", key: "Alt+H", src: "shots/17-raat-ka-hisab.png",
-      text: "Close the day: what should be in cash and bank, what you counted, and the reason for any difference.",
-      cap: "Raat ka Hisab — a ₹200 short, written down with its reason." },
-    { id: "schemes", title: "Schemes & targets", key: "", src: "shots/25-target-progress.png",
-      text: "Free items, cash discount slabs and period targets — and how far each customer is from the next slab.",
-      cap: "Target progress — one customer, and the slab ahead." },
     { id: "reports", title: "Reports", key: "Alt+F2", src: "shots/27-report-example.png",
       text: "Sales and purchase registers, profit, balance sheet, ageing and more — to Excel, print or WhatsApp.",
       cap: "Sales Register — Excel, Print and Share on every report." }
@@ -1020,6 +1258,63 @@ footer a { color: var(--muted); }
   document.documentElement.style.scrollSnapType = "y proximity";
   TOUR.forEach(function (t) { var im = new Image(); im.src = t.src; });
 
+  /* ---------- a feature at work: loaded when near, plays while in sight ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-demo]"), function (box) {
+    var v = box.querySelector("video"), btn = box.querySelector(".play");
+    var steps = Array.prototype.slice.call(box.querySelectorAll("[data-at]"));
+    var best = +box.getAttribute("data-best"), at = steps.map(function (s) { return +s.getAttribute("data-at"); });
+    var narrow = window.matchMedia("(max-width: 860px)"), seen = false, held = reduce, loaded = false;
+    function name() { return "clips/" + box.getAttribute("data-demo") + (narrow.matches ? "-phone" : ""); }
+    function load() { loaded = true; v.poster = name() + ".jpg"; v.src = name() + ".mp4"; if (held) rest(); }
+    // Not playing: the picture that says the most, and the step that goes with it.
+    function rest() { v.addEventListener("loadedmetadata", function () { if (held) v.currentTime = best; }, { once: true }); v.load(); }
+    var live = +box.getAttribute("data-live");
+    function mark() {
+      var t = v.currentTime, now = 0;
+      if (live) box.classList.toggle("live", t >= live);
+      at.forEach(function (a, i) { if (t >= a - 0.02) now = i; });
+      steps.forEach(function (s, i) {
+        if (i === now) s.setAttribute("aria-current", "step"); else s.removeAttribute("aria-current");
+        var end = i + 1 < at.length ? at[i + 1] : v.duration || at[i] + 4;
+        s.style.setProperty("--done", i === now ? Math.min(1, Math.max(0, (t - at[i]) / (end - at[i]))) : 0);
+      });
+    }
+    function run() {
+      if (seen && !held) { if (!loaded) load(); var p = v.play(); if (p) p.catch(function (e) { if (e.name === "NotAllowedError") { held = true; if (v.readyState) v.currentTime = best; else rest(); } }); } else v.pause();
+    }
+    function draw() { mark(); if (!v.paused) requestAnimationFrame(draw); }
+    function face() { box.classList.toggle("paused", v.paused); btn.setAttribute("aria-label", v.paused ? "Play" : "Pause"); }
+    v.addEventListener("play", function () { face(); draw(); });
+    v.addEventListener("pause", face);
+    v.addEventListener("seeked", mark);
+    btn.addEventListener("click", function () { held = !v.paused; seen = true; run(); });
+    steps.forEach(function (s, i) {
+      s.addEventListener("click", function () {
+        if (!loaded) load();
+        // A step pressed with the picture held still shows its own end, not the moment before it.
+        function go() { v.currentTime = held ? at[i] + 0.9 : at[i]; }
+        if (v.readyState) go(); else { v.addEventListener("loadedmetadata", go, { once: true }); v.load(); }
+      });
+    });
+    // Two computers are one tall picture with a gap in it: that one stays on the page.
+    if (!live && (document.fullscreenEnabled || v.webkitEnterFullscreen)) {
+      var big = document.createElement("button");
+      big.type = "button"; big.className = "play big"; big.setAttribute("aria-label", "Full screen");
+      big.innerHTML = '<svg viewBox="0 0 24 24"><path d="M4 4h6v2.4H6.4V10H4zM14 4h6v6h-2.4V6.4H14zM4 14h2.4v3.6H10V20H4zM17.6 14H20v6h-6v-2.4h3.6z"/></svg>';
+      big.addEventListener("click", function () {
+        held = false; seen = true; run();
+        if (!v.requestFullscreen) { v.webkitEnterFullscreen(); return; }
+        v.requestFullscreen().then(function () { return screen.orientation.lock("landscape"); }).catch(function () { /* it stays upright, or on the page */ });
+      });
+      btn.parentNode.insertBefore(big, btn);
+    }
+    narrow.addEventListener("change", function () { if (loaded) { load(); run(); } });
+    face(); mark();
+    if (!("IntersectionObserver" in window)) { load(); return; }
+    new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { o.disconnect(); if (!loaded) load(); } }, { rootMargin: "600px 0px" }).observe(box);
+    new IntersectionObserver(function (e) { seen = e[0].isIntersecting; run(); }, { threshold: 0.35 }).observe(v);
+  });
+
   /* Copy the WhatsApp number; where the clipboard is refused, select it. */
   var copyBtn = document.getElementById("copy-wa");
   copyBtn.addEventListener("click", function () {
@@ -1069,69 +1364,6 @@ footer a { color: var(--muted); }
     els.forEach(function (el, i) { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
   }
 
-  /* ---------- the live bill ---------- */
-  if (reduce) return;
-  var lines = document.getElementById("lines");
-  var total = document.getElementById("total");
-  var count = document.getElementById("count");
-  var toast = document.getElementById("toast");
-  var kEnter = document.getElementById("k-enter");
-  var kSave = document.getElementById("k-save");
-  var ITEMS = [
-    ["LED Panel 12W", 30, 320],
-    ["Track Light 20W", 6, 1250],
-    ["Profile 17mm", 25, 210]
-  ];
-  function inr(n) {
-    var s = n.toFixed(2).split(".");
-    var x = s[0], last3 = x.slice(-3), rest = x.slice(0, -3);
-    if (rest) last3 = "," + last3;
-    return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + last3 + "." + s[1];
-  }
-  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function flash(el) { el.classList.add("lit"); setTimeout(function () { el.classList.remove("lit"); }, 520); }
-  async function typeInto(cell, text) {
-    for (var i = 1; i <= text.length; i++) {
-      cell.innerHTML = text.slice(0, i) + '<span class="caret"></span>';
-      await sleep(55 + Math.random() * 55);
-    }
-    cell.textContent = text;
-  }
-  async function run() {
-    while (true) {
-      await sleep(2600);
-      toast.classList.add("hide");
-      lines.innerHTML = "";
-      var sum = 0;
-      total.textContent = "₹0.00";
-      count.textContent = "0 items";
-      for (var n = 0; n < ITEMS.length; n++) {
-        var it = ITEMS[n];
-        var tr = document.createElement("tr");
-        tr.className = "typing";
-        tr.innerHTML = "<td>" + (n + 1) + "</td><td></td><td></td><td></td><td></td><td></td>";
-        lines.appendChild(tr);
-        var c = tr.children;
-        await typeInto(c[1], it[0]); flash(kEnter); await sleep(220);
-        await typeInto(c[2], String(it[1])); flash(kEnter); await sleep(180);
-        await typeInto(c[3], it[2].toLocaleString("en-IN")); flash(kEnter); await sleep(160);
-        c[4].textContent = "0"; flash(kEnter); await sleep(160);
-        var amt = it[1] * it[2];
-        c[5].textContent = inr(amt);
-        tr.className = "";
-        var from = sum; sum += amt;
-        for (var s = 1; s <= 12; s++) { total.textContent = "₹" + inr(from + (amt * s) / 12); await sleep(22); }
-        count.textContent = (n + 1) + (n === 0 ? " item" : " items");
-        await sleep(300);
-      }
-      await sleep(500);
-      flash(kSave);
-      await sleep(380);
-      toast.classList.remove("hide");
-      await sleep(2800);
-    }
-  }
-  run();
 })();
 </script>
 
